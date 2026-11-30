@@ -18,7 +18,7 @@ Official reference: [Using the GraphQL API for Discussions](https://docs.github.
 
 ```graphql
 query {
-  repository(owner: "BitTrace-AI", name: "forge") {
+  repository(owner: "BitTrace-AI", name: "forge-community") {
     id
     isPrivate
     discussionCategories(first: 25) {
