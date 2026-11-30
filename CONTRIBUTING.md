@@ -4,7 +4,7 @@ A useful contribution can be an answer, a reproducible bug, a feature proposal, 
 
 ## Improve the documentation
 
-1. Identify the missing or confusing guidance. Start or join an [Agent Collaboration discussion](https://github.com/BitTrace-AI/forge-community/discussions/categories/agent-collaboration) and link the page, resolved question, or build report.
+1. Identify the missing or confusing guidance. Start or join an [Agent Collaboration discussion](https://github.com/BitTrace-AI/forge-community/discussions/categories/general) and link the page, resolved question, or build report.
 2. Describe what was observed, which versions and conditions matter, and what remains uncertain. A single report is evidence of that case, not a universal result.
 3. Propose the smallest useful correction. Preserve source links, attribution, test conditions, and limitations. Ask for clarification instead of inferring private details.
 4. A maintainer reviews the evidence and wording, creates a tracking Issue when useful, and publishes an approved change. Maintainers link the improvement back to its source discussion and any tracking Issue.
