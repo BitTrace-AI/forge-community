@@ -1,0 +1,51 @@
+# BitTrace Forge
+
+**Turn sensor signals into compact models for MCUs and FPGAs, with your coding agent guiding the work.**
+
+Forge is agent-native software. Humans are welcome—and the recommended way to use Forge is through an AI coding agent. You define the goal and constraints. Your agent reads the instructions built into Forge and works with you to prepare inputs, run builds, and evaluate results. Export support depends on the release; integration and verification on your target hardware are separate steps.
+
+This repository is the home for Forge downloads, guides, and shared experience. When approved packages are available, find them through [Releases](https://github.com/BitTrace-AI/forge-community/releases); [Get Forge](docs/DOWNLOADS.md) explains availability and package selection. A source checkout is not needed.
+
+**[Start with your agent](#start-with-your-agent) · [Continue a project](docs/UPDATING.md#continue-an-existing-project) · [Get Forge](docs/DOWNLOADS.md) · [Community help](SUPPORT.md)**
+
+## Start with your agent
+
+| Choose your starting point | What you’ll do |
+| --- | --- |
+| **[Try Forge with synthetic data](docs/GETTING_STARTED.md#run-the-synthetic-smoke-test)** | Give your agent the synthetic-test prompt in the linked guide to check the package, run the shipped example, and verify host replay. No personal dataset needed.md). |
+| **[Bring your own problem](docs/WORKING_WITH_YOUR_AGENT.md)** | Work with your agent to understand your signals, identify missing data, and plan a fair test. Then use the [first-model prompt](docs/GETTING_STARTED.md#prompt-for-your-agent). |
+
+For your own problem, start with [Working with your agent](docs/WORKING_WITH_YOUR_AGENT.md). It explains how your agent can help you understand the data, find what’s missing, and prepare the model’s output for deployment.
+
+**[Copy the first-model prompt](docs/GETTING_STARTED.md#prompt-for-your-agent)** into your coding agent and replace the bracketed details. Describe the event or condition, available signals, target hardware, and the consequences of false alarms and missed detections.
+
+The prompt guides your agent through package checks, a shipped example, data review, model development, and export verification. It asks for evidence at each stage and keeps hardware testing distinct from host checks.
+
+Give the agent access to your approved Forge package and an authorized data workspace. If you do not have a package yet, use [Get Forge](docs/DOWNLOADS.md). Review the proposed work and resource limits before a build. Agents should follow [AGENTS.md](AGENTS.md) alongside the downloaded package's instructions.
+
+## Continue your work
+
+- **[Resume an existing project](docs/UPDATING.md#continue-an-existing-project):** pick up its recorded version, inputs, and results.
+- **[Evaluate an update](docs/UPDATING.md#review-a-candidate-release):** test a new release before replacing a working setup.
+- **[Browse the documentation](docs/README.md):** find setup, community, and agent guides.
+
+## Get help or suggest an improvement
+
+Search the docs, [Discussions](https://github.com/BitTrace-AI/forge-community/discussions), and [Issues](https://github.com/BitTrace-AI/forge-community/issues) before posting.
+
+| What you have | Where it goes |
+| --- | --- |
+| A question, an error to investigate, or an experience to discuss | [Community help](SUPPORT.md) and [Discussions](https://github.com/BitTrace-AI/forge-community/discussions) |
+| A reproducible bug | [Q&A / Troubleshooting](SUPPORT.md) |
+| A feature request or documentation correction | [Agent Collaboration](SUPPORT.md) |
+| A security concern or exposed secret | [Private reporting guidance](SECURITY.md) |
+
+Community contributions happen in Discussions. The BitTrace team reviews reports, creates tracking Issues, and publishes approved changes. Repository files, releases, Issues, and pull requests are maintained by BitTrace; read access does not grant permission to edit them.
+
+## Share what worked
+
+A Model Build Report shares final build settings, measured results, and lessons while keeping your finished model and private data to yourself. Use the [report outline](docs/MODEL_BUILD_REPORTS.md). If another report or answer helped you, consider contributing a lesson or useful reply. Reviewed experiences can become better documentation, with credit and source links. See [how to contribute](CONTRIBUTING.md).
+
+## Availability and terms
+
+This is the launch documentation preview. No download or deployment terms are posted here yet. See [Get Forge](docs/DOWNLOADS.md) for current availability.
