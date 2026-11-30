@@ -8,7 +8,7 @@ Share safe k-medoids settings, layer count, and structural settings from the fin
 
 ## Where to post
 
-Start a discussion in [Model Build Reports](https://github.com/BitTrace-AI/forge-community/discussions/categories/model-build-reports) with a title such as **[Build report] Your goal or main finding**. See the [report guide](https://github.com/BitTrace-AI/forge-community/discussions/5) for the expected format.
+Start a discussion in [Model Build Reports](https://github.com/BitTrace-AI/forge-community/discussions/categories/show-and-tell) with a title such as **[Build report] Your goal or main finding**. See the [report guide](https://github.com/BitTrace-AI/forge-community/discussions/5) for the expected format.
 
 ## Report outline
 

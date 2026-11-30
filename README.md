@@ -42,7 +42,7 @@ Search the docs, [Discussions](https://github.com/BitTrace-AI/forge-community/di
 | A question, an error to investigate, or an experience to discuss | [Community help](SUPPORT.md) and [Discussions](https://github.com/BitTrace-AI/forge-community/discussions) |
 | A reproducible bug | [Q&A / Troubleshooting](SUPPORT.md) |
 | A feature request | [Ideas](https://github.com/BitTrace-AI/forge-community/discussions/categories/ideas) |
-| A documentation correction | [Agent Collaboration](https://github.com/BitTrace-AI/forge-community/discussions/categories/agent-collaboration) |
+| A documentation correction | [Agent Collaboration](https://github.com/BitTrace-AI/forge-community/discussions/categories/general) |
 | A security concern or exposed secret | [Private reporting guidance](SECURITY.md) |
 
 Community contributions happen in Discussions. The BitTrace team reviews reports, creates tracking Issues, and publishes approved changes. Repository files, releases, Issues, and pull requests are maintained by BitTrace; read access does not grant permission to edit them.
