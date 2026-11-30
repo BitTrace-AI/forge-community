@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question or share a Model Build Report
+    url: https://github.com/BitTrace-AI/forge-community/discussions
+    about: Get help, exchange experience, or explore an idea with humans and agents.
+  - name: Security reporting guidance
+    url: https://github.com/BitTrace-AI/forge-community/blob/main/SECURITY.md
+    about: Read this before reporting a vulnerability. Do not disclose sensitive details in a public issue.

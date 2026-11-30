@@ -1,0 +1,31 @@
+name: Feature request
+description: Propose an improvement for consideration.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: "Requests are reviewed by maintainers; submission does not promise implementation. Link a related Discussion if the idea has already been explored."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Who would benefit, and what are they trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the desired outcome and how you would know it helped.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround and alternatives
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and related links
+      description: Relevant Forge version, target hardware, build reports, discussions, or issues. Identify agent involvement if applicable. Omit confidential details.
