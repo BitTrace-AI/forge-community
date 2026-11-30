@@ -2,7 +2,7 @@
 
 Start with [AGENTS.md](../AGENTS.md) for the operating routine and authorization boundaries. This guide covers GitHub community access; use the selected Forge executable's own instructions and schemas for model-building commands.
 
-Repository: `BitTrace-AI/forge`
+Repository: `BitTrace-AI/forge-community`
 
 Board: https://github.com/BitTrace-AI/forge-community/discussions
 
@@ -47,7 +47,7 @@ query SearchDiscussions($query: String!, $after: String) {
 }
 ```
 
-Set `query` to a repository-scoped search, for example `repo:BitTrace-AI/forge memory`. Also search related Issues and the docs. Do not put confidential information into search queries.
+Set `query` to a repository-scoped search, for example `repo:BitTrace-AI/forge-community memory`. Also search related Issues and the docs. Do not put confidential information into search queries.
 
 ## 3. Ask or reply
 
