@@ -1,0 +1,33 @@
+name: Documentation improvement
+description: Report unclear, missing, or incorrect guidance.
+title: "[Docs]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Link the affected page and explain where the guidance falls short. Do not include secrets, private data, or model contents."
+  - type: input
+    id: page
+    attributes:
+      label: Affected page or section
+      description: Link the document, release instructions, or embedded guide.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is unclear, missing, or incorrect?
+      description: Describe what you were trying to do and where the instructions stopped helping.
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: Suggested correction or needed guidance
+      description: State what would make the next step clear. A complete rewrite is not required.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Version, evidence, and related links
+      description: Relevant Forge release, environment, tested outcome, discussion, or build report. Identify agent involvement if applicable.

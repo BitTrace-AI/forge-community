@@ -1,0 +1,40 @@
+name: Bug report
+description: Report a reproducible Forge problem for maintainer review.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "For help diagnosing a problem, start in Discussions. Do not include secrets, confidential data, or security vulnerabilities in this form."
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem and impact
+      description: What goes wrong, and what does it prevent you from doing?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Forge version and environment
+      description: Forge release/tag, executable variant, OS, relevant tools, and target hardware. Include the package checksum if available.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal example using synthetic or shareable inputs.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence, attempts, and related links
+      description: Short sanitized logs, what you tried, and related discussions or issues. Identify agent involvement if applicable.
