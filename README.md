@@ -19,7 +19,17 @@ See whether a useful model fits the chip you want to use before you redesign the
 - **Repeatable behavior or a strict deadline:** A frozen model can be checked against a host reference. Identical outputs on identical inputs do not establish fixed cycle counts, worst-case execution time, or end-to-end latency.
 - **Local or air-gapped development:** Use an approved Forge package and choose a coding agent and toolchain that satisfy the same offline policy. Local Forge does not make a cloud-connected agent air-gapped.
 
-If a threshold, state machine, or classical DSP baseline already meets the requirements under realistic holdout conditions, use it. If you already have a suitable neural model and a deployment path that fits your memory and timing budget, use that as a baseline before changing tools.
+## Which approach should I try?
+
+**Building for a small, inexpensive chip? Try Forge alongside your current approach and measure what fits.**
+
+| Approach | When to try it |
+| --- | --- |
+| **BitTrace Forge** | You want to see whether compact integer inference can handle your sensor task on a low-cost MCU or small FPGA without moving to a bigger chip. |
+| **Classical DSP or a threshold** | A known signal feature or simple rule is a good starting point. Keep it if it meets your false-alarm, missed-event, and timing limits on unseen data. |
+| **TensorFlow Lite Micro** | You have a suitable quantized neural model and the supported operators, runtime, and buffers fit the target. |
+
+Compare candidates on the same held-out data, then measure the full inference path on your target. The Forge examples below show what ran and what was measured; they are not head-to-head results.
 
 ## Hardware and footprint comparison
 
