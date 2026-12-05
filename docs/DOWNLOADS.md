@@ -1,8 +1,8 @@
 # Get Forge
 
-Have your coding agent use this guide to select an approved Forge package and check compatibility. Choose the [synthetic-test prompt](GETTING_STARTED.md#run-the-synthetic-smoke-test) to try Forge without your own data, or the [first-model prompt](GETTING_STARTED.md#prompt-for-your-agent) for a real problem. The same package can also be used directly; a source checkout is not required.
+Have your coding agent use this guide to select an approved Forge package and check compatibility. Choose your host below, then try its synthetic example before starting a project with real data. The same package can also be used directly; a source checkout is not required.
 
-Start at the [Forge v1.0.1 release page](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1). Review and retain its applicable terms before downloading. While the repository is private, sign in with repository access. Do not substitute a source archive or an unapproved build.
+Review and retain the applicable terms on the release page before downloading. The release assets are public; no GitHub sign-in or token is required.
 
 ## Where to download
 
@@ -14,18 +14,21 @@ Choose the packaged Forge asset under **Assets**. GitHub's automatically generat
 
 ## Choose a compatible package
 
-The [portable quickstart](GETTING_STARTED.md) covers **Linux x86-64**, including a compatible Linux environment under WSL on Windows. It is not a native Windows `.exe` or a macOS build. The Linux package described in that guide requires **GLIBC 2.39 or newer**. Check the release notes for the exact host requirements of the version you choose.
+| Development host | Release | Start with |
+| --- | --- | --- |
+| Linux x86-64 | [v1.0.1](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1) | Linux CPU ZIP; glibc 2.39 or newer. This is also the package for a compatible Linux environment under WSL. |
+| Windows 11 x64 | [v1.0.1-windows](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows) | Native Windows CPU ZIP; no WSL or NVIDIA driver required. |
 
-Start with `forge-cpu`. CPU operation does not require a GPU, Python, Node, Rust, or a source checkout. If you choose the optional CUDA package, its use additionally requires compatible NVIDIA hardware, drivers, and the host libraries specified in that release. CUDA is optional; supported operations must be discovered from the chosen executable.
+There is no native macOS package in these releases. For an existing project, use its recorded version instead of switching packages automatically. The CPU packages do not require Python, Node, Rust, a GPU, or a source checkout.
 
-**Optional NVIDIA GPU ZIP.** If the selected release supplies a CUDA package, check its supported GPU, architecture, host and driver requirements. The GPU package does not automatically switch an explicit GPU request to CPU. To verify actual GPU execution when supported, follow the [first GPU run guide](GPU_FIRST_RUN.md).
+**Optional NVIDIA GPU acceleration.** Download the separate CUDA ZIP for your host only if you have a compatible NVIDIA driver and a GPU with compute capability 8.9 (SM89). Linux also requires glibc 2.39 or newer. On Windows, GPU acceleration is limited to explicit serial compact Foundry Column runs, not LESO, ESO, or the full workflow. Explicit GPU requests do not automatically fall back to CPU. Check the release notes and the executable's `capabilities` before selecting a workflow.
 
 ## After downloading
 
-1. Check the archive's SHA-256 against the value on the approved release page.
-2. Extract it with `unzip` to preserve executable permissions, then check its included file checksums.
-3. Follow [Get started](GETTING_STARTED.md) from the extracted package directory, then try the [synthetic smoke test](GETTING_STARTED.md#run-the-synthetic-smoke-test) if your package includes it.
-4. Keep the version and package checksum with your project so you and others can reproduce the setup.
+1. Verify the executable ZIP against its matching `.zip.sha256` file from the official release before extracting. Stop if the hashes differ.
+2. **Windows:** Use PowerShell's `Get-FileHash -Algorithm SHA256` on the ZIP to compare the hash. Extract it, open PowerShell in the folder containing the executable, and run `.\forge.exe --help`. The executables are not Authenticode-signed. Leave Windows security protections enabled. If Windows or your organization's security policy blocks the executable, stop and consult your administrator or [Forge Community support](../SUPPORT.md). A matching checksum confirms the ZIP matches the published hash; it is not a publisher signature. For a first CPU run, follow the [Windows CPU starter](../examples/windows-cpu-starter/README.md). The starter is a separate worked example, not the Forge download or a CUDA test.
+3. **Linux:** Extract with `unzip` to preserve executable permissions, then run `sha256sum -c SHA256SUMS` in the extracted directory. Follow the [Linux quickstart](GETTING_STARTED.md) or, for the optional CUDA package, the [first GPU run guide](GPU_FIRST_RUN.md).
+4. Keep the release tag and package checksum with your project.
 
 Keep your datasets, build requests, and model outputs in your own workspace, separate from the extracted package. Your final model, data, and source code do not need to be uploaded to the community board.
 
