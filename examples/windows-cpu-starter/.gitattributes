@@ -1,0 +1,3 @@
+# Preserve the exact bytes that Forge checks by SHA-256.
+sample/train.json -text
+sample/development.json -text
