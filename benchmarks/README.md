@@ -1,0 +1,20 @@
+# BitTrace Forge benchmarks for constrained embedded inference
+
+These summaries collect public experiments on 8-bit microcontrollers, FPGA logic, and recorded industrial telemetry. Each page identifies where inference ran, what was measured, and what the result does not establish. The original reports are linked for provenance.
+
+| Engineering problem | Evidence | Main limitation |
+| --- | --- | --- |
+| [Classifying handwritten digits on an 8-bit AVR Nano](mnist-digit-recognition-avr-nano.md) | 95.53% on 10,000 official test images on desktop; 128/128 selected images matched the desktop on the AVR128DA48 Nano. | Experimental Forge configuration; not a full on-chip accuracy test. |
+| [Classifying recorded fall motion on an 8-bit MCU and FPGA](sisfall-motion-classifier-mcu-fpga.md) | Physical bench replay; MCU replay firmware used 6,666 bytes of flash and 1,644 bytes of static SRAM. | Prepared windows look ahead; replay parity is not live fall detection. |
+| [Using pressure recovery for earlier compressor advisories](metropt-compressor-pressure-recovery.md) | Host replay warned 30 minutes before the recorded switch on one examined incident; the scorer missed a separate downstream leak. | Retrospective development evidence, not independent validation or a chip benchmark. |
+| [Detecting walking from ankle accelerometer recordings](mobig-walking-detection-movesense-simulator.md) | 94.34% on 11,029 windows from 16 held-out people; 8/8 Movesense PC simulator parity. | No physical-device execution; the threshold had slightly higher balanced accuracy. |
+
+## How to use these results
+
+- **Dataset accuracy** measures predictions against labels for a stated split. Record which subjects, runs, or installations were held out and what informed model selection.
+- **Replay parity** checks whether a frozen model agrees with its reference on the same inputs. Report unique inputs separately from repeats and stage checks.
+- **Hardware fit** requires measuring the actual build. List preprocessing, buffers, stack, timing scope, and FPGA resource usage where available. A median is not a worst-case deadline guarantee.
+
+Planning a build? Start with [Get started](../docs/GETTING_STARTED.md) and [instructions for coding agents](../AGENTS.md). See [all public build reports](https://github.com/BitTrace-AI/forge-community/discussions/categories/show-and-tell), including [hydraulic valve monitoring, where chip replay passed but cycle timing did not](https://github.com/BitTrace-AI/forge-community/discussions/8).
+
+Contribute a result using the [Model Build Report guide](../docs/MODEL_BUILD_REPORTS.md). Share measured outcomes and cleared build-input fields, not model contents, layer descriptions, weights, private source, or raw data.

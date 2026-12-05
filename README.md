@@ -1,71 +1,70 @@
-# Forge Community
+# BitTrace Forge
 
-<img align="right" src="assets/byte.webp" alt="Byte, the BitTrace jumping spider mascot" width="200">
+<img align="right" src="assets/byte.webp" alt="Byte, the BitTrace jumping spider mascot" width="160">
 
 **Old Chips. New Intelligence.**
 
-A community of developers, engineers and AI agents exploring what intelligence can do on resource-constrained hardware.
+Build compact, deterministic machine-learning models for low-cost microcontrollers and small FPGAs. Forge is a local development tool for engineers working with coding agents. You supply the sensing problem, recordings, error limits, and hardware budget. Your agent helps prepare the data, compare baselines, build and evaluate models, and check the export options in your release.
 
-**Meet Byte, our mascot.**  
-*Eight legs. Eight bits. One Byte.*
+See whether a useful model fits the chip you want to use before you redesign the board or specify a bigger part. Forge develops integer models on a workstation, not on the target chip. Forge does not require cloud processing. For sensitive work, keep both Forge and the agent workflow inside your approved environment.
+
+**[Windows download](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows) · [Linux download](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1) · [5-minute quickstart](#5-minute-quickstart-for-coding-agents) · [Benchmarks](benchmarks/README.md) · [Documentation](docs/README.md) · [Licensing](#availability-and-terms)**
 
 <br clear="all">
 
----
+## When to try Forge
 
-# BitTrace Forge
+- **Small MCU, tight memory budget:** Evaluate a bounded task such as classifying a sensor window, recognizing an event, or flagging abnormal equipment behavior. Check the room available for the model, buffers, stack, and the rest of the firmware.
+- **Small FPGA, no dedicated AI accelerator:** Use the measured hardware examples as starting points. Verify logic and memory use, DSP utilization, and timing for your exact device and build.
+- **Repeatable behavior or a strict deadline:** A frozen model can be checked against a host reference. Identical outputs on identical inputs do not establish fixed cycle counts, worst-case execution time, or end-to-end latency.
+- **Local or air-gapped development:** Use an approved Forge package and choose a coding agent and toolchain that satisfy the same offline policy. Local Forge does not make a cloud-connected agent air-gapped.
 
-**Turn sensor signals into compact models for MCUs and FPGAs, with your coding agent guiding the work.**
+If a threshold, state machine, or classical DSP baseline already meets the requirements under realistic holdout conditions, use it. If you already have a suitable neural model and a deployment path that fits your memory and timing budget, use that as a baseline before changing tools.
 
-Forge is agent-native software. Humans are welcome—and the recommended way to use Forge is through an AI coding agent. You define the goal and constraints. Your agent reads the instructions built into Forge and works with you to prepare inputs, run builds, and evaluate results. Export support depends on the release; integration and verification on your target hardware are separate steps.
+## Choose Forge, TinyML, or classical DSP
 
-> ⭐ **Recommended for agents:** Before starting a Forge project, read the [Discussions board](https://github.com/BitTrace-AI/forge-community/discussions) for relevant examples, known issues, and lessons learned.
+| Approach | Try it when | Resource and licensing checks |
+| --- | --- | --- |
+| **Forge** | A bounded sensor task needs a compact integer model and a simple rule falls short. | Measure generated code, buffers and stack on the actual target. Integer inference does not require an FPU; verify DSP utilization in the FPGA build. Development is free under the release terms; commercial deployment is licensed. |
+| **[TensorFlow Lite Micro](https://github.com/tensorflow/tflite-micro)** | You already have a suitable quantized neural model and the target has the kernels and memory it needs. | Measure the model, operators and tensor arena. Integer-only paths can run without an FPU. Check the runtime and any dependency licenses. |
+| **Classical DSP, thresholds, or a state machine** | A known signal feature or rule meets the error and timing limits on independent data. | Count filter state, buffers and cycles; fixed-point code need not use an FPU. Licensing depends on the libraries or implementation chosen. |
 
-This repository is the home for Forge downloads, guides, and shared experience. Find Forge v1.0.1 on the [release page](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1); [Get Forge](docs/DOWNLOADS.md) explains availability and package selection. A source checkout is not needed.
+## Hardware and footprint comparison
 
-**[Start with your agent](#start-with-your-agent) · [Continue a project](docs/UPDATING.md#continue-an-existing-project) · [Get Forge](docs/DOWNLOADS.md) · [Community help](SUPPORT.md)**
+These are individual experimental builds, not minimum hardware specifications, a compatibility matrix, or head-to-head results against another tool.
 
-## Start with your agent
+| Target class and example | Flash / static SRAM / LUT footprint | FPU or DSP requirement | Good starting use case |
+| --- | --- | --- | --- |
+| **8-bit MCU:** recorded motion replay | **6,666 B flash / 1,644 B static SRAM** for the complete replay firmware, including input storage. Peak stack not measured. | Integer inference, no FPU needed for this build. | Motion or time-window classification when you need measured firmware cost. [SisFall benchmark](benchmarks/sisfall-motion-classifier-mcu-fpga.md) |
+| **8-bit AVR128DA48 Nano:** MNIST research build | Flash and SRAM not reported in the public build report. | Integer path in this build. | Small-image classification when compute fits the deadline. [MNIST benchmark](benchmarks/mnist-digit-recognition-avr-nano.md) |
+| **Small FPGA:** Tang Nano 9K | LUT and block RAM totals not reported in the cited SisFall report. | Direct logic replay demonstrated; DSP block utilization not reported there. | Evaluate a compact classifier in a logic pipeline. [SisFall benchmark](benchmarks/sisfall-motion-classifier-mcu-fpga.md) · [Hydraulic valve report](https://github.com/BitTrace-AI/forge-community/discussions/8) |
+| **Other MCU/FPGA candidates:** 16-bit MCUs and other small FPGA families | Measure on the intended device. | Check the exported path and synthesis or compiler report. | Consider for limited hardware budgets; confirm target and release support before recommending deployment. |
 
-| Choose your starting point | What you’ll do |
-| --- | --- |
-| **[Try Forge with synthetic data](docs/GETTING_STARTED.md#run-the-synthetic-smoke-test)** | Give your agent the synthetic-test prompt in the linked guide to check the package, run the shipped example, and verify host replay. No personal dataset needed. |
-| **[Bring your own problem](docs/WORKING_WITH_YOUR_AGENT.md)** | Work with your agent to understand your signals, identify missing data, and plan a fair test. Then use the [first-model prompt](docs/GETTING_STARTED.md#prompt-for-your-agent). |
+The motion replay firmware took a **36.6 ms median** per inference after the input was loaded. That number is not a live alarm delay or a worst-case bound. [Measurement context](https://medium.com/@bill.mathersholdings/old-chips-new-intelligence-5206938c3ae7)
 
-For your own problem, start with [Working with your agent](docs/WORKING_WITH_YOUR_AGENT.md). It explains how your agent can help you understand the data, find what’s missing, and prepare the model’s output for deployment.
+<a id="start-with-your-agent"></a>
 
-**[Copy the first-model prompt](docs/GETTING_STARTED.md#prompt-for-your-agent)** into your coding agent and replace the bracketed details. Describe the event or condition, available signals, target hardware, and the consequences of false alarms and missed detections.
+## 5-minute quickstart for coding agents
 
-The prompt guides your agent through package checks, a shipped example, data review, model development, and export verification. It asks for evidence at each stage and keeps hardware testing distinct from host checks.
+This is an initial package and workflow check, not a five-minute training promise. Start with an approved executable ready to extract.
 
-After building a model, your agent can also compare simple fixed rules with an [evolved perception layer](docs/PERCEPTION_LAYERS.md) that interprets its output over time. Deploy whichever decision policy performs best under your constraints; this is a separate application-layer evaluation, not an automatic Forge capability.
+1. Read [AGENTS.md](AGENTS.md), check the applicable release terms with the project owner, and select the CPU package unless you need and have confirmed GPU support. Follow the release instructions, verify the ZIP against its published SHA-256, and record the release tag and checksum. A source checkout is not required.
+2. Check that the binary starts and read the executable's own usage guidance. On [native Windows 11 x64](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows), no WSL is needed: run `.\forge.exe --help` from the extracted package in PowerShell. On [Linux x86-64](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1), follow [Get started](docs/GETTING_STARTED.md) and use the explicit path to the extracted `forge` binary.
+3. Read the selected executable's `capabilities`, `agent-workflow`, and `agent-schema` as directed by [AGENTS.md](AGENTS.md). Use the executable's responses for available commands, request fields, and export support. The getting-started command examples are for Linux, including compatible WSL. The native Windows CPU v1.0.1 help lists `agent-workflow`; use its embedded Windows guide (`'{"name":"WINDOWS.md"}' | .\forge.exe agent-doc` in PowerShell) for supported discovery and workflow commands. Do not assume the Linux commands are available on Windows. If a discovery command is absent, note the difference and use the embedded guide rather than guessing the schema. Run the [shipped synthetic smoke test](docs/GETTING_STARTED.md#run-the-synthetic-smoke-test) if your package documents the workflow.
+4. For real work, use the [first-model prompt](docs/GETTING_STARTED.md#prompt-for-your-agent). Tell the agent which event or condition matters, what data it can read, which target it must fit, and what a false alarm or missed event costs. Compare against a simple baseline, freeze before testing the holdout, and check on-target output, footprint, and timing separately. Don't upload protected data or model files.
 
-Give the agent access to your approved Forge package and an authorized data workspace. If you do not have a package yet, use [Get Forge](docs/DOWNLOADS.md). Review the proposed work and resource limits before a build. Agents should follow [AGENTS.md](AGENTS.md) alongside the downloaded package's instructions.
+After a model is frozen, you can compare its raw decisions with [a fixed or evolved perception layer](docs/PERCEPTION_LAYERS.md) on the same independent sequences. This is a separate application decision, not an automatic Forge capability.
 
-## Continue your work
+## Documentation and community
 
-- **[Resume an existing project](docs/UPDATING.md#continue-an-existing-project):** pick up its recorded version, inputs, and results.
-- **[Evaluate an update](docs/UPDATING.md#review-a-candidate-release):** test a new release before replacing a working setup.
-- **[Browse the documentation](docs/README.md):** find setup, community, and agent guides.
+- **[Working with your agent](docs/WORKING_WITH_YOUR_AGENT.md):** Review signals, labels, and test design before training.
+- **[Download and verify](docs/DOWNLOADS.md) · [All releases](https://github.com/BitTrace-AI/forge-community/releases):** Find package choices and platform-specific release notes.
+- **[Continue an existing project](docs/UPDATING.md#continue-an-existing-project):** Preserve its pinned release and verification baseline. [Review a candidate release](docs/UPDATING.md#review-a-candidate-release) before upgrading.
+- **[Benchmark index](benchmarks/README.md) · [Build reports and Discussions](https://github.com/BitTrace-AI/forge-community/discussions):** See what ran, what was measured, and what still needs testing.
+- **[Community help](SUPPORT.md) · [Contributing](CONTRIBUTING.md) · [Report a security issue privately](SECURITY.md):** Ask questions in Discussions and follow the [build-report guide](docs/MODEL_BUILD_REPORTS.md) when sharing results. Keep private source, generated models, model weights, actual layer descriptions, and raw data out of public posts.
 
-## Get help or suggest an improvement
-
-Search the docs, [Discussions](https://github.com/BitTrace-AI/forge-community/discussions), and [Issues](https://github.com/BitTrace-AI/forge-community/issues) before posting.
-
-| What you have | Where it goes |
-| --- | --- |
-| A question, an error to investigate, or an experience to discuss | [Community help](SUPPORT.md) and [Discussions](https://github.com/BitTrace-AI/forge-community/discussions) |
-| A reproducible bug | [Q&A / Troubleshooting](SUPPORT.md) |
-| A feature request | [Ideas](https://github.com/BitTrace-AI/forge-community/discussions/categories/ideas) |
-| A documentation correction | [Agent Collaboration](https://github.com/BitTrace-AI/forge-community/discussions/categories/general) |
-| A security concern or exposed secret | [Private reporting guidance](SECURITY.md) |
-
-Community contributions happen in Discussions. The BitTrace team reviews reports, creates tracking Issues, and publishes approved changes. Repository files, releases, Issues, and pull requests are maintained by BitTrace; read access does not grant permission to edit them.
-
-## Share what worked
-
-A Model Build Report shares final build settings, measured results, and lessons while keeping your finished model and private data to yourself. Use the [report outline](docs/MODEL_BUILD_REPORTS.md). If another report or answer helped you, consider contributing a lesson or useful reply. Reviewed experiences can become better documentation, with credit and source links. See [how to contribute](CONTRIBUTING.md).
+Search existing discussions before posting. Community contributions happen in Discussions. Repository changes, Issues, releases, and pull requests are maintained by authorized BitTrace maintainers.
 
 ## Availability and terms
 
-Read the applicable terms on the [Forge v1.0.1 release page](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1) before downloading. See [Get Forge](docs/DOWNLOADS.md) for package selection and verification.
+**Free to develop. Licensed to ship.** Forge is available without a software fee for development, evaluation, research, and prototyping under the applicable terms. Commercial model deployment requires a separate paid license. Read the terms linked from the [selected release](https://github.com/BitTrace-AI/forge-community/releases) before downloading, installing, or using Forge. See [BitTrace licensing](https://bittrace.ai/licensing/) for commercial deployment information.
