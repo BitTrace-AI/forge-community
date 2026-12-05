@@ -8,7 +8,7 @@ This is a **CPU-only worked example** using synthetic data. It is not a Forge in
 
 Use the public Forge v1.0.1 Windows x64 CPU release from [Forge Community releases](https://github.com/BitTrace-AI/forge-community/releases). Verify the CPU ZIP against its published SHA-256 and extract it separately. The starter independently checks the exact `forge.exe` SHA-256.
 
-Extract this starter ZIP. Open Windows PowerShell in the extracted folder and run:
+Download the [Forge Community example ZIP](https://github.com/BitTrace-AI/forge-community/archive/a214554af899b3a53aa9777866ade26199712725.zip) and extract it. In the extracted repository folder, open Windows PowerShell in `examples\windows-cpu-starter` and run:
 
 ```powershell
 .\Start-ForgeSample.ps1 -ForgeExe 'C:\Forge\forge.exe'
