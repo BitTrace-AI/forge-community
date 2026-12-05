@@ -21,14 +21,6 @@ See whether a useful model fits the chip you want to use before you redesign the
 
 If a threshold, state machine, or classical DSP baseline already meets the requirements under realistic holdout conditions, use it. If you already have a suitable neural model and a deployment path that fits your memory and timing budget, use that as a baseline before changing tools.
 
-## Choose Forge, TinyML, or classical DSP
-
-| Approach | Try it when | Resource and licensing checks |
-| --- | --- | --- |
-| **Forge** | A bounded sensor task needs a compact integer model and a simple rule falls short. | Measure generated code, buffers and stack on the actual target. Integer inference does not require an FPU; verify DSP utilization in the FPGA build. Development is free under the release terms; commercial deployment is licensed. |
-| **[TensorFlow Lite Micro](https://github.com/tensorflow/tflite-micro)** | You already have a suitable quantized neural model and the target has the kernels and memory it needs. | Measure the model, operators and tensor arena. Integer-only paths can run without an FPU. Check the runtime and any dependency licenses. |
-| **Classical DSP, thresholds, or a state machine** | A known signal feature or rule meets the error and timing limits on independent data. | Count filter state, buffers and cycles; fixed-point code need not use an FPU. Licensing depends on the libraries or implementation chosen. |
-
 ## Hardware and footprint comparison
 
 These are individual experimental builds, not minimum hardware specifications, a compatibility matrix, or head-to-head results against another tool.
