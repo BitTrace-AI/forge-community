@@ -23,6 +23,8 @@ Then look at your own data together. Your agent should help answer questions lik
 - Are these examples from different machines, people, or sessions—or mostly repetitions of the same situation?
 - Will the deployed device have these same measurements available?
 
+If verified labels are missing, review [BitLearn commissioning](BITLEARN_COMMISSIONING.md) and its [worked Ottawa comparison](examples/OTTAWA_BITLEARN_REPLAY.md) together. For multiple signals, ask the agent to follow the [multisignal runbook](BITLEARN_MULTISIGNAL_RUNBOOK.md) and walk you through why it assigned a provisional label or left a window unknown. Start with the [runnable example](../examples/bitlearn-commissioning/README.md) if you want to see the handoff before using your data.
+
 You don’t need to prepare a perfect answer sheet. Give your agent the context you have and let it help investigate. Ask it to show you plots and examples, explain anything unusual, and distinguish what it found from what it is guessing.
 
 More data can help, but variety and relevance matter. A huge recording of one operating condition may still leave important situations uncovered.

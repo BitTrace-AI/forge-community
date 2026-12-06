@@ -4,6 +4,8 @@ BitLearn helps an agent decide **what to feed Forge** when sensor recordings arr
 
 BitLearn is a workflow for engineers and coding agents, not a Forge command or an automatic labeling system. A frozen rule or Forge model is usually cheaper and easier to verify than a system that remembers or adapts. Give the frozen candidate first shot at deployment. When you don't know what distinguishes two behaviors, use temporal context, memory and a second look to **discover** the distinction. Often the discovery can be turned into a fixed filter, boundary or state machine. Keep adaptive memory only when the simpler versions cannot deliver the same result.
 
+**Building with more than one sensor or temporal view?** Follow the [multisignal masks and execution runbook](BITLEARN_MULTISIGNAL_RUNBOOK.md) from aligned recordings through native training and zero-fit replay. A BitLearn map describes recognizable shapes; its provisional-label mask says which observations can receive a proxy role. Neither is a Forge qualification mask. The runbook explains where LESO and terminal ESO apply their separate masks, why full-width evidence must survive the handoff, and what to verify before calling a model complete. See the [Ottawa worked comparison](examples/OTTAWA_BITLEARN_REPLAY.md) for a case where perfect agreement with proxy labels still missed real faults.
+
 ## 1. Establish what the recordings can tell you
 
 | Available evidence | Useful output | Claim you cannot make yet |
@@ -69,6 +71,8 @@ An offline intake used only timestamps and acceleration from the public [Mobi-G 
 **What it delivered:** four recurring patterns, a smaller queue at the transferred thresholds, and eight example windows from eight people for review. **What it did not deliver:** verified activity or fault detection, proof the shorter queue contained better examples, or a model to deploy. No labels were revealed, and Forge was not run in this intake. At the next stage, compare equal-size queues with an independent review criterion, and sample outside both queues to expose common misses.
 
 ## 6. Take the discovered inputs into Forge
+
+For multiple signals, use the [multisignal masks and execution runbook](BITLEARN_MULTISIGNAL_RUNBOOK.md). Declare separate Heads for distinct signals and temporal views as needed. Keep the complete native workflow, original ordered evidence and applicable LESO and ESO masks. Do not count a manual fusion rule, unmasked replay, or partially completed run as a complete Forge model.
 
 Run [the end-to-end Windows CPU example](../examples/bitlearn-commissioning/README.md#end-to-end-raw-waveform-to-trained-forge-model). You can stop after input preparation, with no labels and no Forge executable, or continue through training and a frozen holdout replay.
 

@@ -62,6 +62,7 @@ After a model is frozen, you can compare its raw decisions with [a fixed or evol
 
 ## Documentation and community
 
+- **[BitLearn: start with unlabeled recordings](docs/BITLEARN_COMMISSIONING.md):** Review the [multisignal runbook](docs/BITLEARN_MULTISIGNAL_RUNBOOK.md), [Ottawa worked comparison](docs/examples/OTTAWA_BITLEARN_REPLAY.md), and [synthetic example](examples/bitlearn-commissioning/README.md) before choosing training inputs.
 - **[Working with your agent](docs/WORKING_WITH_YOUR_AGENT.md):** Review signals, labels, and test design before training.
 - **[Download and verify](docs/DOWNLOADS.md) · [All releases](https://github.com/BitTrace-AI/forge-community/releases):** Find package choices and platform-specific release notes.
 - **[Continue an existing project](docs/UPDATING.md#continue-an-existing-project):** Preserve its pinned release and verification baseline. [Review a candidate release](docs/UPDATING.md#review-a-candidate-release) before upgrading.

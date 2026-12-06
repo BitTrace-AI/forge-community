@@ -1,5 +1,7 @@
 # BitLearn commissioning demo
 
+[Download the synthetic example ZIP](BitLearn-Synthetic-Example.zip). It contains both PowerShell scripts, the workflow template, and this guide. To see how the workflow transfers to real multisignal recordings, read the [agent runbook](../../docs/BITLEARN_MULTISIGNAL_RUNBOOK.md) and [Ottawa comparison](../../docs/examples/OTTAWA_BITLEARN_REPLAY.md) in the repository. The [online example page](https://github.com/BitTrace-AI/forge-community/tree/main/examples/bitlearn-commissioning) has those links if you are reading an extracted copy.
+
 Run the example from PowerShell (no Forge installation, Python, network or hardware needed):
 
 ```powershell

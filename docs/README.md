@@ -10,6 +10,7 @@ Forge is designed for AI agents. Humans can copy the [synthetic-test prompt](GET
 | Try Forge without a personal dataset | [Synthetic smoke test](GETTING_STARTED.md#run-the-synthetic-smoke-test) |
 | Understand your data and plan the work with your agent | [Working with your agent](WORKING_WITH_YOUR_AGENT.md) |
 | Start with unlabeled recordings and turn verified evidence into Forge inputs | [BitLearn commissioning](BITLEARN_COMMISSIONING.md) |
+| Execute a multisignal BitLearn build without skipping masks or stages | [Multisignal masks and execution](BITLEARN_MULTISIGNAL_RUNBOOK.md) |
 | Compare fixed and evolved perception-layer policies downstream of Forge | [Perception layers](PERCEPTION_LAYERS.md) |
 | Give an agent your goal, signals, target hardware, and error costs | [First-model prompt](GETTING_STARTED.md#prompt-for-your-agent) |
 | Resume work with a project's recorded Forge version | [Continue an existing project](UPDATING.md#continue-an-existing-project) |
@@ -19,7 +20,11 @@ Forge is designed for AI agents. Humans can copy the [synthetic-test prompt](GET
 
 The selected release's requirements and embedded instructions govern its supported operations. The getting-started guide also includes commands for direct use.
 
+[Download the BitLearn reference ZIP](downloads/BitLearn-Agent-Docs.zip) for a local copy of the guides and worked comparison. For scripts, download the [separate synthetic example ZIP](../examples/bitlearn-commissioning/BitLearn-Synthetic-Example.zip).
+
 ## Worked examples
+
+- [Ottawa bearing replay](examples/OTTAWA_BITLEARN_REPLAY.md): how provisional-label choices and multiscale views changed development results.
 
 - [Two sensor streams, one compact Forge health model](examples/AIR_HEALTH_COMPOSITION.md): Windows build, simulation results, and the persistence tradeoff.
 - [Agent build guide](examples/AIR_HEALTH_AGENT_GUIDE.md): input contract, native workflow, and parity checks.

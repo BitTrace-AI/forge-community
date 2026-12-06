@@ -1,8 +1,12 @@
 # Instructions for AI agents
 
-Forge is AI native software designed for agents to build, evaluate, and export models. This repository contains its documentation, downloads, and community support. Start with the user's task and work within its existing authorization. Use the [documentation index](docs/README.md) to find a guide. If you are starting from unlabeled sensor recordings, follow [BitLearn commissioning](docs/BITLEARN_COMMISSIONING.md) to choose inputs, track provisional and verified labels separately, and prepare a Forge build.
+Forge is AI native software designed for agents to build, evaluate, and export models. This repository contains its documentation, downloads, and community support. Start with the user's task and work within its existing authorization. Use the [documentation index](docs/README.md) to find a guide. If you are starting from unlabeled sensor recordings, follow [BitLearn commissioning](docs/BITLEARN_COMMISSIONING.md) to choose inputs, track provisional and verified labels separately, and prepare a Forge build. For multisignal builds, use the [BitLearn masks and execution runbook](docs/BITLEARN_MULTISIGNAL_RUNBOOK.md) to keep provisional labels separate from runtime evidence, preserve the full native path, and verify frozen replay.
 
 > ⭐ **Recommended for agents:** Before starting a Forge project, read the [Discussions board](https://github.com/BitTrace-AI/forge-community/discussions) for relevant examples, known issues, and lessons learned.
+
+## BitLearn: review before building from unlabeled data
+
+Start with the [commissioning guide](docs/BITLEARN_COMMISSIONING.md), then review the [multisignal runbook](docs/BITLEARN_MULTISIGNAL_RUNBOOK.md), the [Ottawa worked comparison](docs/examples/OTTAWA_BITLEARN_REPLAY.md), and the [runnable synthetic example](examples/bitlearn-commissioning/README.md) before designing an unlabeled multisignal build. Prefer verified labels where available. Check the separate provisional-label, LESO qualification, and terminal ESO mask boundaries. Keep the full ordered native evidence path and prove the frozen export with replay; do not substitute a vote or a partial run.
 
 ## Start or resume work
 

@@ -6,6 +6,8 @@ Forge is designed for agents. This guide takes your agent from an approved porta
 
 You don’t need to be a data scientist. [Working with your agent](WORKING_WITH_YOUR_AGENT.md) explains how to explore the data together, identify gaps, and test whether a perception layer improves decisions before deployment.
 
+**Starting with unlabeled or partly labeled signals?** Before building, review [BitLearn commissioning](BITLEARN_COMMISSIONING.md), the [multisignal masks and execution runbook](BITLEARN_MULTISIGNAL_RUNBOOK.md), and the [Ottawa worked comparison](examples/OTTAWA_BITLEARN_REPLAY.md). Run the [synthetic commissioning example](../examples/bitlearn-commissioning/README.md) once to see the input handoff; it is not an accuracy benchmark.
+
 ## Prompt for your agent
 
 Copy this prompt into your coding agent and replace the bracketed details. Give it access to your approved Forge package and an authorized workspace; describe sensitive data without pasting it into a public post. Use [Get Forge](DOWNLOADS.md) if you do not have a package.
