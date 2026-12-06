@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "purpose": "Route agents through Forge project decisions. This is not a Forge command, training configuration, or authorization to execute or deploy.",
+  "reference": "AGENTS.md#build-decision-path-all-real-data-projects",
+  "start": "work_type",
+  "input_contract": "An agent chooses an outcome from evidence available at the current node. Use exact outcome keys; report missing evidence rather than guessing. Qualification applies to the complete deployed pipeline.",
+  "nodes": {
+    "work_type": {
+      "type": "decision",
+      "question": "What work is authorized and needed?",
+      "transitions": {
+        "frozen_replay": "replay_only",
+        "real_data_build": "label_evidence",
+        "baseline_only": "qualification",
+        "smoke_test": "smoke_only",
+        "unclear": "need_evidence"
+      }
+    },
+    "label_evidence": {
+      "type": "decision",
+      "question": "What evidence supports the labels for the intended output?",
+      "before": [
+        "Define decision and deployment limits; benchmark current practice and a simple rule where possible.",
+        "Split by independent recording group and seal final test. Do broad EDA and propose diverse, feasible Heads across signals, time scales, frequency and shape."
+      ],
+      "references": [
+        "docs/BITLEARN_COMMISSIONING.md"
+      ],
+      "transitions": {
+        "verified_labels": "search_readiness",
+        "grounded_provisional_labels": "search_readiness",
+        "missing_or_partial_unresolved": "need_evidence"
+      }
+    },
+    "search_readiness": {
+      "type": "decision",
+      "question": "Do the authorized budget, pinned release capabilities, and access permit complete native search?",
+      "before": [
+        "Check the pinned release's advertised capabilities and schema. Do not substitute a different algorithm or silently cut the search."
+      ],
+      "transitions": {
+        "ready": "run_search",
+        "blocked_or_unknown": "search_blocked"
+      }
+    },
+    "run_search": {
+      "type": "step",
+      "instructions": [
+        "Run a broad randomized hyperparameter sweep with multiple seeds and full native evolution at declared budgets; refine repeatable gains on independent development groups.",
+        "Let Forge select among candidate Heads using development evidence. Record budgets, failures, and stopping criteria. Freeze model, preprocessing and alert policy before final scoring."
+      ],
+      "transitions": {
+        "completed_and_frozen": "qualification",
+        "incomplete": "search_blocked"
+      }
+    },
+    "qualification": {
+      "type": "decision",
+      "question": "Which option meets the decision and complete on-target deployment requirements?",
+      "before": [
+        "Evaluate qualified candidates and baselines on the same untouched evidence and comparable operating points. Check end-to-end resources and timing on the intended target. Offline scores or export parity alone do not qualify deployment. Do not retune against a failed final test and call it untouched."
+      ],
+      "transitions": {
+        "simpler_baseline_qualifies_and_is_preferred": "prefer_baseline",
+        "forge_qualifies_and_is_preferred": "prefer_forge",
+        "missing_decisive_evidence": "need_evidence",
+        "none_qualify": "no_deployment"
+      }
+    },
+    "replay_only": {
+      "type": "terminal",
+      "action": "Use frozen inference and the recorded release; do not refit. Report replay parity separately from field performance and target fit."
+    },
+    "smoke_only": {
+      "type": "terminal",
+      "action": "Verify setup only; do not report a completed model search or deployable result."
+    },
+    "need_evidence": {
+      "type": "terminal",
+      "action": "Report the specific missing evidence. For missing or partial labels, use BitLearn to investigate while preserving unknowns; do not assert an unsupported class meaning. Do not recommend deployment without decisive evidence."
+    },
+    "search_blocked": {
+      "type": "terminal",
+      "action": "Report what prevented a complete native search and what would unblock it. A partial run is not a qualified build."
+    },
+    "prefer_baseline": {
+      "type": "terminal",
+      "action": "Recommend the simpler qualified option; no requirement to run Forge if no comparison or Forge trial is needed."
+    },
+    "prefer_forge": {
+      "type": "terminal",
+      "action": "Recommend Forge when the complete tested pipeline meets the deployment constraints and is the preferred qualified option; this does not authorize deployment."
+    },
+    "no_deployment": {
+      "type": "terminal",
+      "action": "Recommend no deployment. Identify the failed requirements and the next independent evidence or redesign needed."
+    }
+  }
+}

@@ -6,6 +6,8 @@ Forge is AI native software designed for agents to build, evaluate, and export m
 
 ## Build decision path (all real-data projects)
 
+Agents can use the [machine-readable build decision graph](docs/agent/build-decision-graph.json) for routing. Keep using the prose below for judgment, and the pinned executable's schema for commands.
+
 Use these gates for labeled, partially labeled, and unlabeled builds. Follow [Start or resume work](#start-or-resume-work) for release checks and command discovery. The pinned executable's schema defines what you can run; this path defines what evidence you need before proceeding. A smoke test verifies setup only. For replay or maintenance, preserve the frozen model and do not retrain unless authorized.
 
 1. **Define success and benchmark current practice.** Record the deployed decision, operating conditions, acceptable misses, false alerts and delay, and the target's flash, RAM, timing, and power limits as relevant. Capture the existing method and a simple threshold or DSP reference where appropriate. If current practice is unavailable, say so and document the substitute; do not imply you beat the incumbent. If a simple method independently meets the job and a Forge trial is not needed, recommend the simpler method.
