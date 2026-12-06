@@ -8,8 +8,12 @@ These summaries collect public experiments on 8-bit microcontrollers, FPGA logic
 | [Classifying recorded fall motion on an 8-bit MCU and FPGA](sisfall-motion-classifier-mcu-fpga.md) | Physical bench replay; MCU replay firmware used 6,666 bytes of flash and 1,644 bytes of static SRAM. | Prepared windows look ahead; replay parity is not live fall detection. |
 | [Using pressure recovery for earlier compressor advisories](metropt-compressor-pressure-recovery.md) | Host replay warned 30 minutes before the recorded switch on one examined incident; the scorer missed a separate downstream leak. | Retrospective development evidence, not independent validation or a chip benchmark. |
 | [Detecting walking from ankle accelerometer recordings](mobig-walking-detection-movesense-simulator.md) | 94.34% on 11,029 windows from 16 held-out people; 8/8 Movesense PC simulator parity. | No physical-device execution; the threshold had slightly higher balanced accuracy. |
+| [Matching a fan-audio benchmark with compact 8-bit inference](fan-audio-compact-inference.md) | Compact Forge tied the original rule on proxy balanced accuracy; physical Nano replay matched Windows. | Synthetic proxy, no official evaluation or live microphone; reference not measured on the board. |
+| [Screening water-pipe leaks from acoustic recordings](water-pipe-acoustic-leak-screening.md) | Simple energy won two transfer splits; Forge caught 6/6 leak groups with 0/3 false alerts in a small third screen. | Logger groups are not verified independent sites; gain sensitivity and board fit remain open. |
 
 ## How to use these results
+
+[If you can't beat 'em, join 'em](if-you-cant-beat-em-join-em.md): reuse what the benchmark measures, test a cheaper implementation, then give Forge more evidence and see what earns a place.
 
 - **Dataset accuracy** measures predictions against labels for a stated split. Record which subjects, runs, or installations were held out and what informed model selection.
 - **Replay parity** checks whether a frozen model agrees with its reference on the same inputs. Report unique inputs separately from repeats and stage checks.

@@ -16,6 +16,10 @@ Use these gates for labeled, partially labeled, and unlabeled builds. Follow [St
 4. **Freeze, compare, and verify separately.** Lock the selected Heads, preprocessing, model, thresholds, and any causal persistence policy before scoring untouched recordings. Compare Forge and the baselines on the same recordings and at comparable operating points. Report misses, false alerts and delay in units that matter to the application. Check export parity separately from actual target fit: measure the complete path, including acquisition, preprocessing, buffers, stack, and inference. If target evidence is missing, report the result as unverified for deployment. Do not tune against a failed final test and call it untouched again.
 5. **Recommend what works in deployment.** Keep the simplest qualified option. Forge can be the better choice even with lower offline accuracy if it meets the decision requirements and fits the shipping hardware while a higher-scoring model does not. If no option meets the requirements, recommend no deployment and name the next evidence needed. Consult the [benchmark index](benchmarks/README.md) for examples, not default settings to copy.
 
+### If you can't beat 'em, join 'em
+
+If a useful reference misses the target budget, use what it measures as candidate Forge inputs, not just a score to beat. Compare the unchanged reference, a fixed rule on compact inputs, a benchmark-informed Forge build, and a broader Forge build where useful. Preserve the same holdout and measure actual target fit before preferring a tied or lower-scoring model. See the [benchmark-first workflow and audio examples](benchmarks/if-you-cant-beat-em-join-em.md).
+
 ### Iterate toward a deployable model
 
 A full sweep is one development attempt, not the finish line. If the first result misses the job requirements, do not stop at reporting its score. Within the approved scope and budget, diagnose the miss, change tactics, and retest on development data. Keep the final holdout sealed.
