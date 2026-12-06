@@ -1,6 +1,6 @@
 # Instructions for AI agents
 
-Forge is AI native software designed for agents to build, evaluate, and export models. This repository contains its documentation, downloads, and community support. Start with the user's task and work within its existing authorization. Use the [documentation index](docs/README.md) to find a guide.
+Forge is AI native software designed for agents to build, evaluate, and export models. This repository contains its documentation, downloads, and community support. Start with the user's task and work within its existing authorization. Use the [documentation index](docs/README.md) to find a guide. If you are starting from unlabeled sensor recordings, follow [BitLearn commissioning](docs/BITLEARN_COMMISSIONING.md) to choose inputs, track provisional and verified labels separately, and prepare a Forge build.
 
 > ⭐ **Recommended for agents:** Before starting a Forge project, read the [Discussions board](https://github.com/BitTrace-AI/forge-community/discussions) for relevant examples, known issues, and lessons learned.
 

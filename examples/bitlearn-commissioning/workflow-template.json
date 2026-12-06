@@ -1,0 +1,303 @@
+{
+  "customer": {
+    "owner": "Synthetic example",
+    "rights": "SYNTHETIC_NO_CUSTOMER_DATA"
+  },
+  "dataset_version": "synthetic-counts-v1",
+  "eso": {
+    "application_plan_identity": "46a9ac3a78393a79b01dfe043fd8451bbc35cbbeebcbbdeb8d9134f406225021",
+    "execution": {
+      "backend": "CPU_NATIVE",
+      "batch_size": 8,
+      "max_device_bytes": 536870912,
+      "schema_version": "bittrace.forge.leso_terminal_execution.v1"
+    },
+    "resources": {
+      "backend": "CPU_NATIVE",
+      "candidate_limit": 64,
+      "construction_retry_limit": 128,
+      "generation_limit": 8,
+      "identity_sha256": "bcbdea55d33ddd443e0be6a16e948e8442f0c835e002267fe035e2b9f8a956d1",
+      "max_address_space_bytes": 1073741824,
+      "max_aggregate_evidence_bytes": 268435456,
+      "max_cpu_seconds": 45,
+      "max_history_bytes": 67108864,
+      "max_inputs": 3,
+      "max_metadata_bytes": 16777216,
+      "max_record_bytes": 16777216,
+      "max_result_bytes": 16777216,
+      "max_retained_bytes": 268435456,
+      "max_rows_per_split": 256,
+      "max_rss_bytes": 1073741824,
+      "max_scratch_bytes": 67108864,
+      "max_source_bytes": 16777216,
+      "max_wall_seconds": 60,
+      "population_size": 8,
+      "schema_version": "bittrace.forge.customer_general_words_resources.v1",
+      "workers": 1
+    },
+    "search": {
+      "depths": [
+        1,
+        2
+      ],
+      "generation_count": 8,
+      "k_values": [
+        1
+      ],
+      "margin_policy": "FIXED_ONE",
+      "mask_policies": [
+        "SEARCHABLE"
+      ],
+      "method": "FITNESS_GUIDED_NATIVE_BREEDER_V1",
+      "population_size": 8,
+      "primitives": [
+        "AND",
+        "IDENTITY",
+        "NOT",
+        "OR",
+        "XOR"
+      ],
+      "retry_limit": 128
+    },
+    "target_identity": "5b1608927370db9e95f75d271906f47b3d9a47133b3eba1c7f63c94278970530"
+  },
+  "heads": [
+    {
+      "column": {
+        "execution": {
+          "backend": "CPU_NATIVE",
+          "max_device_bytes": 536870912,
+          "schema_version": "bittrace.forge.lower_stage_execution.v1"
+        },
+        "resources": {
+          "backend": "CPU_NATIVE",
+          "candidate_limit": 64,
+          "construction_retry_limit": 1,
+          "generation_limit": 8,
+          "identity_sha256": "476ec121f254dc4c6656fa84588efcaa1ad431d1547552035fa2f270cd1ee5e4",
+          "max_address_space_bytes": 1073741824,
+          "max_aggregate_evidence_bytes": 268435456,
+          "max_cpu_seconds": 45,
+          "max_history_bytes": 67108864,
+          "max_inputs": 1,
+          "max_metadata_bytes": 16777216,
+          "max_record_bytes": 16777216,
+          "max_result_bytes": 16777216,
+          "max_retained_bytes": 268435456,
+          "max_rows_per_split": 256,
+          "max_rss_bytes": 1073741824,
+          "max_scratch_bytes": 67108864,
+          "max_source_bytes": 16777216,
+          "max_wall_seconds": 60,
+          "population_size": 8,
+          "schema_version": "bittrace.forge.customer_general_words_resources.v1",
+          "workers": 1
+        },
+        "search": {
+          "allowed_depths": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "allowed_k": [
+            1
+          ],
+          "allowed_margins": [
+            1
+          ],
+          "allowed_masks": [
+            "ffffffffffffffff"
+          ],
+          "allowed_primitives": [
+            "IDENTITY"
+          ],
+          "crossover_probability": [
+            1,
+            2
+          ],
+          "depth_generation_policy": "STRATIFIED_DEPTH_1_TO_8_V1",
+          "elite_count": 1,
+          "generation_count": 8,
+          "island_count": 1,
+          "migration_cadence": null,
+          "migration_count": 0,
+          "mutation_probability": [
+            1,
+            2
+          ],
+          "output_semantic_width_bits": 64,
+          "population_size": 8,
+          "restart_cadence": null,
+          "restart_count": 0,
+          "schema": "bittrace.forge.foundry_column.search_controls.v1",
+          "seed": 23,
+          "tournament_size": 2,
+          "wall_clock_hard_limit_seconds": null,
+          "wall_clock_scope": "COLUMN_CAMPAIGN_WALL_CLOCK"
+        }
+      },
+      "development_file": {
+        "file": "REPLACED_AT_RUNTIME",
+        "sha256": "37f9c5842bed68cf55f6269fb0658b72b6f8bb5d10aed400e8e275a9bc56ddf4"
+      },
+      "id": "counts",
+      "max_evidence_read_bytes": 67108864,
+      "plan": {
+        "encoding": {
+          "bit_order": "little_endian_lsb0",
+          "bits_per_feature": [
+            64
+          ],
+          "policy": "TRAIN_RANK_THERMOMETER_GE_V1",
+          "width_bits": 64
+        },
+        "feature_order": [
+          "count"
+        ],
+        "head_id": "counts",
+        "identity_sha256": "1c1f875f71c06322819dde88b8b78bbdb41e89556a4883bb8896a82eeccd2869",
+        "representation": {
+          "execution_status": "UNVERIFIED_EXTERNAL_EXECUTION",
+          "feature_count": 1,
+          "kind": "NUMERIC_FEATURE_TABLE",
+          "scalar_type": "INT64_LE",
+          "source_implementation": "5b1608927370db9e95f75d271906f47b3d9a47133b3eba1c7f63c94278970530"
+        },
+        "schema_version": "bittrace.forge.head_execution_plan.v1",
+        "sensor": {
+          "channel": "synthetic-counts",
+          "identity": "5b1608927370db9e95f75d271906f47b3d9a47133b3eba1c7f63c94278970530",
+          "physical_status": "CUSTOMER_DECLARED_NOT_INDEPENDENTLY_VERIFIED"
+        },
+        "version": "v1"
+      },
+      "resources": {
+        "backend": "CPU_NATIVE",
+        "candidate_limit": 1,
+        "construction_retry_limit": 1,
+        "generation_limit": 1,
+        "identity_sha256": "03d0dbb327264636e69c7b622766a0fda4bbbfc566715ce3a9b755e6140fe475",
+        "max_address_space_bytes": 1073741824,
+        "max_aggregate_evidence_bytes": 268435456,
+        "max_cpu_seconds": 45,
+        "max_history_bytes": 67108864,
+        "max_inputs": 1,
+        "max_metadata_bytes": 16777216,
+        "max_record_bytes": 16777216,
+        "max_result_bytes": 16777216,
+        "max_retained_bytes": 268435456,
+        "max_rows_per_split": 256,
+        "max_rss_bytes": 1073741824,
+        "max_scratch_bytes": 67108864,
+        "max_source_bytes": 16777216,
+        "max_wall_seconds": 60,
+        "population_size": 1,
+        "schema_version": "bittrace.forge.customer_general_words_resources.v1",
+        "workers": 1
+      },
+      "train_file": {
+        "file": "REPLACED_AT_RUNTIME",
+        "sha256": "868e53891b98147a62775719a16ef94f7bb6ce3145941e0eb5000d1d11cdcf8d"
+      }
+    }
+  ],
+  "lesos": [
+    {
+      "columns": [
+        "counts"
+      ],
+      "envelope": {
+        "authorized_depths": [
+          1,
+          2,
+          3
+        ],
+        "authorized_k_values": [
+          1
+        ],
+        "authorized_positive_margins": [
+          1
+        ],
+        "authorized_primitives": [
+          "AND",
+          "IDENTITY",
+          "NOT",
+          "XOR"
+        ],
+        "authorized_qualification_masks": [],
+        "maximum_column_membership": 1,
+        "minimum_column_membership": 1,
+        "mutual_exclusion_sets": [],
+        "ordering_precedence": [],
+        "qualification_mask_authority": "ALL_BITS_ACTIVE_PER_CANDIDATE_WIDTH_V1",
+        "required_column_groups": [],
+        "required_role_identities": [],
+        "schema_version": "bittrace.native_canonical_leso.envelope.v1",
+        "scientific_context": {
+          "schema_version": "bittrace.forge.canonical_leso.original_roles_context.v1"
+        },
+        "width_ceiling_bits": 192
+      },
+      "execution": {
+        "backend": "CPU_NATIVE",
+        "max_device_bytes": 536870912,
+        "schema_version": "bittrace.forge.lower_stage_execution.v1"
+      },
+      "id": "synthetic",
+      "resources": {
+        "backend": "CPU_NATIVE",
+        "candidate_limit": 64,
+        "construction_retry_limit": 128,
+        "generation_limit": 8,
+        "identity_sha256": "2d88a585a82fe8716eba6315615b248f3660c2185adc357aec69820487226d83",
+        "max_address_space_bytes": 1073741824,
+        "max_aggregate_evidence_bytes": 268435456,
+        "max_cpu_seconds": 45,
+        "max_history_bytes": 67108864,
+        "max_inputs": 2,
+        "max_metadata_bytes": 16777216,
+        "max_record_bytes": 16777216,
+        "max_result_bytes": 16777216,
+        "max_retained_bytes": 268435456,
+        "max_rows_per_split": 256,
+        "max_rss_bytes": 1073741824,
+        "max_scratch_bytes": 67108864,
+        "max_source_bytes": 16777216,
+        "max_wall_seconds": 60,
+        "population_size": 8,
+        "schema_version": "bittrace.forge.customer_general_words_resources.v1",
+        "workers": 1
+      },
+      "search": {
+        "candidate_retry_limit": 128,
+        "control_candidates": [],
+        "generation_limit": 8,
+        "patience_generations": null,
+        "population_size": 8,
+        "schema_version": "bittrace.native_canonical_leso.search.v1",
+        "seed": 23,
+        "unique_candidate_limit": 64,
+        "wall_clock_hard_limit_seconds": null
+      }
+    }
+  ],
+  "output_policy": "COMPLETED_STAGE_ONLY",
+  "roles": {
+    "negative_meaning": "REFERENCE_NEGATIVE",
+    "orientation": "TARGET_PROBLEM_REFERENCE_NEGATIVE",
+    "physical_role": "5b1608927370db9e95f75d271906f47b3d9a47133b3eba1c7f63c94278970530",
+    "positive_meaning": "TARGET_PROBLEM",
+    "reference_label": "low-count",
+    "target_label": "high-count"
+  },
+  "schema_version": "bittrace.forge.workflow_request.v1",
+  "workflow_id": "fit",
+  "workspace": "REPLACED_AT_RUNTIME"
+}
+

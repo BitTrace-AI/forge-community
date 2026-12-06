@@ -9,6 +9,7 @@ Forge is designed for AI agents. Humans can copy the [synthetic-test prompt](GET
 | Find something to try with Forge | [What can I build with BitTrace Forge?](WHY_FORGE.md) |
 | Try Forge without a personal dataset | [Synthetic smoke test](GETTING_STARTED.md#run-the-synthetic-smoke-test) |
 | Understand your data and plan the work with your agent | [Working with your agent](WORKING_WITH_YOUR_AGENT.md) |
+| Start with unlabeled recordings and turn verified evidence into Forge inputs | [BitLearn commissioning](BITLEARN_COMMISSIONING.md) |
 | Compare fixed and evolved perception-layer policies downstream of Forge | [Perception layers](PERCEPTION_LAYERS.md) |
 | Give an agent your goal, signals, target hardware, and error costs | [First-model prompt](GETTING_STARTED.md#prompt-for-your-agent) |
 | Resume work with a project's recorded Forge version | [Continue an existing project](UPDATING.md#continue-an-existing-project) |
