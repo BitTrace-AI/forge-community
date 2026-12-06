@@ -6,7 +6,7 @@
 
 Give Forge prepared sensor windows and a hardware budget. It evolves a compact, deterministic integer model on your workstation. Export C for firmware and see whether the model fits the board you already ship or a smaller chip you'd rather buy.
 
-**[Windows download](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows) · [Linux download](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1) · [5-minute quickstart](#5-minute-quickstart-for-coding-agents) · [Benchmarks](benchmarks/README.md) · [Documentation](docs/README.md) · [Licensing](#availability-and-terms)**
+**[Windows download](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows) · [Linux download](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1) · [5-minute quickstart](#start-with-your-agent) · [Benchmarks](benchmarks/README.md) · [Documentation](docs/README.md) · [Licensing](#availability-and-terms)**
 
 <br clear="all">
 
@@ -73,7 +73,11 @@ This checks the workflow with synthetic data. It's not a five-minute training pr
      ```powershell
      .\Start-ForgeSample.ps1 -ForgeExe 'C:\Forge\forge.exe'
      ```
-   - **Linux:** Run the [package's synthetic smoke test](docs/GETTING_STARTED.md#run-the-synthetic-smoke-test) using the copy-paste commands there, if your release includes the example.
+   - **Linux:** From the extracted Linux CPU package, run the command below if the package includes the synthetic helper. See the [Linux smoke-test prerequisites and expected output](docs/GETTING_STARTED.md#run-the-synthetic-smoke-test).
+
+     ```sh
+     (umask 077; work="$(mktemp -d "$HOME/forge-synthetic.XXXXXXXX")" && python3 docs/agent/assets/binary-workflow-example.py "$(pwd -P)/forge-cpu" "$work/full-graph" --run)
+     ```
 3. **Give your agent a real problem.** Paste the [first-model prompt](docs/GETTING_STARTED.md#prompt-for-your-agent) with your signal, hardware budget, and acceptable misses and false alarms. No labels? Start with [BitLearn commissioning](docs/BITLEARN_COMMISSIONING.md).
 
 Agents: follow [AGENTS.md](AGENTS.md) for package checks and schema discovery. Forge runs locally; for sensitive work, keep the data, toolchain, and agent inside your approved environment.
