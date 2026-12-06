@@ -14,6 +14,8 @@ Give Forge prepared sensor windows and a hardware budget. It evolves a compact, 
 
 Here's the call into a supported Forge C export. Your firmware gathers the samples and prepares the input in the format specified by the exported graph.
 
+**Example: calling a Forge C export from firmware**
+
 ```c
 #include "graph.h"
 
