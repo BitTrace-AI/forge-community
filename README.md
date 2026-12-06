@@ -4,13 +4,29 @@
 
 **Old Chips. New Intelligence.**
 
-Build compact, deterministic machine-learning models for low-cost microcontrollers and small FPGAs. Forge is a local development tool for engineers working with coding agents. You supply the sensing problem, recordings, error limits, and hardware budget. Your agent helps prepare the data, compare baselines, build and evaluate models, and check the export options in your release.
-
-See whether a useful model fits the chip you want to use before you redesign the board or specify a bigger part. Forge develops integer models on a workstation, not on the target chip. Forge does not require cloud processing. For sensitive work, keep both Forge and the agent workflow inside your approved environment.
+Give Forge prepared sensor windows and a hardware budget. It evolves a compact, deterministic integer model on your workstation. Export C for firmware and see whether the model fits the board you already ship or a smaller chip you'd rather buy.
 
 **[Windows download](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows) · [Linux download](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1) · [5-minute quickstart](#5-minute-quickstart-for-coding-agents) · [Benchmarks](benchmarks/README.md) · [Documentation](docs/README.md) · [Licensing](#availability-and-terms)**
 
 <br clear="all">
+
+## From a model to firmware
+
+Here's the call into a supported Forge C export. Your firmware gathers the samples and prepares the input in the format specified by the exported graph.
+
+```c
+#include "graph.h"
+
+int classify_window(const uint8_t *prepared, size_t bytes)
+{
+    bt_graph_result result;
+    if (!bt_graph_infer(prepared, bytes, &result))
+        return -1;  /* invalid input: no decision */
+    return result.target;  /* 0 = reference, 1 = target */
+}
+```
+
+This is a binary C graph example, not the interface for every export. For FPGA work, see the [direct-logic replay on a physical FPGA](benchmarks/sisfall-motion-classifier-mcu-fpga.md). Check the export options in your selected release.
 
 ## When to try Forge
 
@@ -48,15 +64,19 @@ The motion replay firmware took a **36.6 ms median** per inference after the inp
 
 ## 5-minute quickstart for coding agents
 
-This is an initial package and workflow check, not a five-minute training promise. Start with an approved executable ready to extract.
+This checks the workflow with synthetic data. It's not a five-minute training promise.
 
-1. Read [AGENTS.md](AGENTS.md), check the applicable release terms with the project owner, and select the CPU package unless you need and have confirmed GPU support. Follow the release instructions, verify the ZIP against its published SHA-256, and record the release tag and checksum. A source checkout is not required.
-2. Check that the binary starts and read the executable's own usage guidance. On [native Windows 11 x64](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows), no WSL is needed: run `.\forge.exe --help` from the extracted package in PowerShell. On [Linux x86-64](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1), follow [Get started](docs/GETTING_STARTED.md) and use the explicit path to the extracted `forge` binary.
-3. Read the selected executable's `capabilities`, `agent-workflow`, and `agent-schema` as directed by [AGENTS.md](AGENTS.md). Use the executable's responses for available commands, request fields, and export support. The getting-started command examples are for Linux, including compatible WSL. The native Windows CPU v1.0.1 help lists `agent-workflow`; use its embedded Windows guide (`'{"name":"WINDOWS.md"}' | .\forge.exe agent-doc` in PowerShell) for supported discovery and workflow commands. Do not assume the Linux commands are available on Windows. If a discovery command is absent, note the difference and use the embedded guide rather than guessing the schema. Run the [shipped synthetic smoke test](docs/GETTING_STARTED.md#run-the-synthetic-smoke-test) if your package documents the workflow.
+1. **Download and verify.** Start with the CPU package for [Windows x64](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows) or [Linux x86-64](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1). Compare the ZIP's SHA-256 with its published checksum before extracting. [Platform instructions](docs/DOWNLOADS.md#after-downloading).
+2. **Run a synthetic model.**
+   - **Windows:** Open PowerShell in the extracted [Windows CPU starter](examples/windows-cpu-starter/README.md) folder. Use your path to the separately extracted Forge executable. No WSL or Python needed.
 
-   **On Windows?** Try the [CPU-only synthetic starter](examples/windows-cpu-starter/README.md) with the separate Windows CPU executable. For supported GPU runs, choose the Windows CUDA (SM89) ZIP on the [Windows release page](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows) instead. The starter does not run on the GPU.
+     ```powershell
+     .\Start-ForgeSample.ps1 -ForgeExe 'C:\Forge\forge.exe'
+     ```
+   - **Linux:** Run the [package's synthetic smoke test](docs/GETTING_STARTED.md#run-the-synthetic-smoke-test) using the copy-paste commands there, if your release includes the example.
+3. **Give your agent a real problem.** Paste the [first-model prompt](docs/GETTING_STARTED.md#prompt-for-your-agent) with your signal, hardware budget, and acceptable misses and false alarms. No labels? Start with [BitLearn commissioning](docs/BITLEARN_COMMISSIONING.md).
 
-4. For real work, use the [first-model prompt](docs/GETTING_STARTED.md#prompt-for-your-agent). Tell the agent which event or condition matters, what data it can read, which target it must fit, and what a false alarm or missed event costs. Compare against a simple baseline, freeze before testing the holdout, and check on-target output, footprint, and timing separately. Don't upload protected data or model files.
+Agents: follow [AGENTS.md](AGENTS.md) for package checks and schema discovery. Forge runs locally; for sensitive work, keep the data, toolchain, and agent inside your approved environment.
 
 After a model is frozen, you can compare its raw decisions with [a fixed or evolved perception layer](docs/PERCEPTION_LAYERS.md) on the same independent sequences. This is a separate application decision, not an automatic Forge capability.
 
