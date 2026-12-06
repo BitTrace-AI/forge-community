@@ -13,7 +13,23 @@
         "real_data_build": "label_evidence",
         "baseline_only": "qualification",
         "smoke_test": "smoke_only",
-        "unclear": "need_evidence"
+        "unclear": "need_evidence",
+        "novel_real_data_problem": "explore_new_problem"
+      }
+    },
+    "explore_new_problem": {
+      "type": "step",
+      "reference": "AGENTS.md#when-there-is-no-matching-example",
+      "instructions": [
+        "Define the decision, causal inputs, current-practice baseline and deployment limits. Form competing hypotheses and use small development-only tests to rule out confounds. Use existing examples as analogies, not prescriptions.",
+        "Use known-normal data for a reference or advisory novelty investigation, not as proof of a named fault. No sealed test access, unsupported Forge commands, or unauthorized work.",
+        "Record exploratory methods, failed hypotheses, the next evidence needed and why the chosen route applies. When ready, return to the standard evidence gates."
+      ],
+      "transitions": {
+        "forge_build_is_testable": "label_evidence",
+        "baseline_only_is_testable": "qualification",
+        "missing_observability_or_truth": "need_evidence",
+        "blocked_by_scope_or_release": "search_blocked"
       }
     },
     "label_evidence": {
