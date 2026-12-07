@@ -29,11 +29,20 @@ The benchmark was an input design, not just a score. We retained inexpensive vie
 
 ## Physical board replay
 
-We flashed and verified the frozen two-Head export and compact integer front end on a physical Nano. It matched the Windows reference on all seven prepared-input checks and all five raw synthetic PCM vectors. Three paced, three-second replays at 16 kHz processed all 48,000 samples per run with no drops, using a USB-fed fixture rather than a live microphone. Smaller capture buffers dropped samples before the final configuration passed.
+**What ran on the chip:** The frozen **two-Head Forge model** from the 97.49% host proxy comparison and its compact integer audio front end, on a physical **AVR128DA48 Curiosity Nano at 24 MHz**. The firmware was flashed and read-verified. It accepted both prepared inputs for a direct inference check and raw PCM fixtures for a check of the preprocessing-plus-inference path. In the paced test, an on-board timer released USB-fed samples to the pipeline at a nominal **16 kHz**. No microphone was connected.
 
-Getting parity was not the same as keeping up with input. The initial firmware took about four seconds of processing for three seconds of samples. Equivalent integer operations reduced measured feed compute to at most about 2.12 seconds on the five waveform fixtures. Under paced input, the 2,048-sample ring overflowed and the 4,096-sample ring still dropped 16 samples per run. A 5,120-sample ring eliminated those drops in the isolated trials; peak occupancy was 4,629 samples. We verified the flash and checked outputs again rather than assuming the faster code preserved decisions.
+| Board check | Measured result |
+| --- | --- |
+| Prepared-input parity | **7/7** fixtures matched the reference. |
+| Raw-waveform parity | **5/5** synthetic PCM fixtures matched Windows. |
+| Timer-paced raw PCM | **Three 3-second trials**, each **48,000/48,000 samples**, **zero drops** with the final buffer. The corresponding decisions matched Windows. |
+| End-to-end turnaround | About **3.19–3.20 s per trial**, including the 3 s paced input, queue drain, processing and host/serial overhead. |
+| After-capture work | About **2.58 ms** to finish feature preparation and **1.09 ms** for Forge inference in the final paced test. These do not include sample intake or incremental processing during capture. |
+| Linked firmware footprint | **28,690 B flash** and **13,197 B static SRAM**, including the **10,240 B** receive ring and test support. **3,187 B** of SRAM remained before stack and any other application code. Peak stack was not measured. |
 
-The replay firmware used **28,690 bytes of flash** and **13,197 bytes of static SRAM** including a **10,240-byte capture ring**; stack was not measured. After capture, final feature preparation took about **2.58 ms** and Forge inference **1.09 ms**. Those figures do not include acquisition and do not establish sustained back-to-back capture. The original fixed rule was not measured on the same board, so relative chip fit is unproven.
+**What we had to fix:** The first implementation took about **4.0 s** of measured processing for three seconds of samples. Equivalent integer operations reduced the measured feed compute to **1.76–2.12 s** across five synthetic fixtures without changing their outputs. Average compute still was not enough to size the buffer: the **2,048-sample** ring overflowed, and the **4,096-sample** ring still dropped **16 samples per trial**. At **5,120 samples** there were no drops in the three paced trials; peak occupancy was **4,629 samples**. We rechecked the flashed image and repeated the replay rather than assuming the faster code kept the same decisions.
+
+**What this proves:** The compact front end and frozen Forge inference ran together on real 8-bit hardware. The **97.49%** score came from host proxy evaluation; the board checks establish replay parity and the measured resources above, not on-chip fault-detection accuracy. We did not measure live microphone acquisition, gapless multi-window capture, peak stack, or the original fixed rule on the same Nano. The separate [water-pipe screening](water-pipe-acoustic-leak-screening.md) was desktop-only.
 
 **What to reuse:** Measure the cost of getting samples into the model, not just the inference call. Compare compact inputs with both a simple rule and Forge. Try a second look only if it brings genuinely different evidence, and measure its cost and error trade-off before shipping.
 
