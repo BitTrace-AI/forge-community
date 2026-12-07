@@ -16,7 +16,7 @@ Report three things separately: **decision quality**, **frozen export parity**, 
 
 ## Worked audio examples
 
-- [Fan monitoring on an 8-bit MCU](fan-audio-compact-inference.md): a compact Forge path matched a fixed rule's proxy balanced accuracy, but a more selective fixed-rule variant scored higher. The physical board replay revealed a larger cost in capture buffering than in inference.
-- [Water-pipe leak screening with acoustic recordings](water-pipe-acoustic-leak-screening.md): simple energy beat Forge on two transfer splits. A later Forge candidate beat two simple references on a small field-recording screen, but a gain change exposed its fragility.
+- [Fan monitoring on an 8-bit MCU](fan-audio-compact-inference.md): from 94.13% on an early proxy audit to 97.49–97.75% with compact inputs on the final proxy replay. Follow the baseline-driven feature experiments, the stronger fixed second-look rule, and the work to stop dropped samples on the Nano.
+- [Water-pipe leak screening with acoustic recordings](water-pipe-acoustic-leak-screening.md): follow two failed transfer tests, the diagnostics that changed the experiment, and the frozen candidate that cleared 95% on a small logger-group screen but not under higher gain.
 
 If the recordings do not have reliable labels, use [BitLearn commissioning](../docs/BITLEARN_COMMISSIONING.md) and keep provisional labels separate from verified outcomes. Use the [report guide](../docs/MODEL_BUILD_REPORTS.md) before sharing any result.
