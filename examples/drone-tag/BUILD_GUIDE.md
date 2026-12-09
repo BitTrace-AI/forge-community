@@ -30,9 +30,8 @@ Start on the [Forge Windows CPU package](../../docs/DOWNLOADS.md). Point your sc
     & $forge capabilities
     & $forge agent-workflow
     & $forge agent-schema
-    & $forge workflow-validate --help
-    & $forge workflow-run --help
-    & $forge export-model --help
+    & $forge workflow-schema
+    & $forge export-schema
 
 Begin with the standalone [lineup example](train-lineup-example.py). It generates its own synthetic alignment states and exercises a native Forge fit and C export. The [training methods](TRAINING_METHODS.md) describe how to extend the workflow to navigator, clearance, keyboard controls, and camera. Use a fresh work directory per candidate. Validate schema and request size before long runs. Pin seeds and preserve the model, exact feature order, thresholds, and native output probes.
 
