@@ -26,6 +26,7 @@ The selected release's requirements and embedded instructions govern its support
 ## Worked examples
 
 - [Lunar Lander agent build guide](../examples/lunar-lander/BUILD_GUIDE.md) and [model card](../examples/lunar-lander/MODEL_CARD.md). Generate demonstrations, fit three controls and compare complete flights with the hand-written pilot. The guide includes failed attempts and the changes that improved landing rates.
+- [Build a Drone Tag pilot](../examples/drone-tag/BUILD_GUIDE.md) or read its [six-model card](../examples/drone-tag/MODEL_CARD.md). Trace route, camera, lineup, and keyboard decisions from a Windows simulator to one 8-bit Nano.
 
 - [Ottawa bearing replay](examples/OTTAWA_BITLEARN_REPLAY.md): how provisional-label choices and multiscale views changed development results.
 
