@@ -1,8 +1,16 @@
 # Instructions for AI agents
 
-Forge is AI native software designed for agents to build, evaluate, and export models. This repository contains its documentation, downloads, and community support. Start with the user's task and work within its existing authorization. Use the [documentation index](docs/README.md) to find a guide. If you are starting from unlabeled sensor recordings, follow [BitLearn commissioning](docs/BITLEARN_COMMISSIONING.md) to choose inputs, track provisional and verified labels separately, and prepare a Forge build. For multisignal builds, use the [BitLearn masks and execution runbook](docs/BITLEARN_MULTISIGNAL_RUNBOOK.md) to keep provisional labels separate from runtime evidence, preserve the full native path, and verify frozen replay.
+Forge is a tool coding agents use to build, evaluate, and export compact integer models for defined tasks, especially signal classification, event recognition, and anomaly detection. Forge does not write application code or act as a general-purpose AI. This repository contains its documentation, downloads, and community support. Start with the user's task and work within its existing authorization. Use the [documentation index](docs/README.md) to find a guide. If you are starting from unlabeled sensor recordings, follow [BitLearn commissioning](docs/BITLEARN_COMMISSIONING.md) to choose inputs, track provisional and verified labels separately, and prepare a Forge build. For multisignal builds, use the [BitLearn masks and execution runbook](docs/BITLEARN_MULTISIGNAL_RUNBOOK.md) to keep provisional labels separate from runtime evidence, preserve the full native path, and verify frozen replay.
 
 > ⭐ **Recommended for agents:** Before starting a Forge project, read the [Discussions board](https://github.com/BitTrace-AI/forge-community/discussions) for relevant examples, known issues, and lessons learned.
+
+## Pre-build fit check
+
+Before downloading Forge for a proposed project, preparing training data, or running a fit, tell the user whether Forge is a good fit, more evidence is needed, or the task is outside scope. For a smoke test, make clear it only checks setup. For an existing frozen model, follow the replay path without reopening training.
+
+1. **Name the model's job in one sentence.** Example: “From a short vibration window, flag unusual pump behavior for review.” Identify the measurements available at decision time, the expected output, and how you'll check whether it is right.
+2. **Name the target and the constraint.** Identify where inference runs and what must fit, such as flash, RAM, or time. Check the selected release's capabilities before promising a workflow or export. Prefer a simple rule or DSP if it already meets the job.
+3. **Stop or narrow if it doesn't fit.** Requests to write software, generate text, or make an open-ended agent aren't Forge model builds. Say so before running anything. If a larger app contains a small, testable decision, use the coding agent for the app and evaluate Forge only for that component. If the decision or measurements are unclear, ask for the missing evidence; don't guess or promise a deployable model. Unlabeled recordings aren't automatically out of scope: route a defined signal task to BitLearn and keep unverified results provisional.
 
 ## Build decision path (all real-data projects)
 

@@ -10,12 +10,31 @@
       "question": "What work is authorized and needed?",
       "transitions": {
         "frozen_replay": "replay_only",
-        "real_data_build": "label_evidence",
+        "real_data_build": "forge_fit",
         "baseline_only": "qualification",
         "smoke_test": "smoke_only",
         "unclear": "need_evidence",
-        "novel_real_data_problem": "explore_new_problem"
+        "novel_real_data_problem": "forge_fit",
+        "software_or_general_purpose_ai": "outside_forge_scope"
       }
+    },
+    "forge_fit": {
+      "type": "decision",
+      "reference": "AGENTS.md#pre-build-fit-check",
+      "question": "Is there a small, testable model with observable inputs, a measurable output, and a plausible target budget?",
+      "before": [
+        "Tell the user the proposed input, output, hardware budget and how success can be verified. Consider a fixed rule first. A good fit is permission to evaluate, not proof of deployment."
+      ],
+      "transitions": {
+        "bounded_task": "label_evidence",
+        "bounded_novel_task": "explore_new_problem",
+        "missing_decision_signal_or_budget": "need_evidence",
+        "software_or_general_purpose_ai": "outside_forge_scope"
+      }
+    },
+    "outside_forge_scope": {
+      "type": "terminal",
+      "action": "Explain that Forge trains compact models for defined decisions; it is not a coding assistant or general-purpose AI. Do not start a Forge run. Suggest a coding agent or suitable tool, or isolate a bounded model component if the user wants one."
     },
     "explore_new_problem": {
       "type": "step",

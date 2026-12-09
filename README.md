@@ -4,7 +4,9 @@
 
 **Old Chips. New Intelligence.**
 
-Give Forge prepared sensor windows and a hardware budget. It evolves a compact, deterministic integer model on your workstation. Export C for firmware and see whether the model fits the board you already ship or a smaller chip you'd rather buy.
+**Forge builds small AI models for small chips.** It's best suited to tasks such as classifying sensor signals, recognizing events in audio or motion, and flagging unusual equipment behavior. Give it prepared measurements and a hardware budget. It trains a compact integer model locally, and you can export supported models as C for firmware.
+
+**Forge is not a coding assistant, chatbot, or app generator.** Your coding agent writes the software around the model. Forge learns a specific decision inside it, such as “Does this vibration window look abnormal?” If you don't have a defined input and a decision you can test, use the [pre-build fit check](AGENTS.md#pre-build-fit-check) before starting.
 
 **[Windows download](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows) · [Linux download](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1) · [5-minute quickstart](#start-with-your-agent) · [Benchmarks](benchmarks/README.md) · [Documentation](docs/README.md) · [Licensing](#availability-and-terms)**
 
@@ -80,7 +82,7 @@ This checks the workflow with synthetic data. It's not a five-minute training pr
      ```sh
      (umask 077; work="$(mktemp -d "$HOME/forge-synthetic.XXXXXXXX")" && python3 docs/agent/assets/binary-workflow-example.py "$(pwd -P)/forge-cpu" "$work/full-graph" --run)
      ```
-3. **Give your agent a real problem.** Paste the [first-model prompt](docs/GETTING_STARTED.md#prompt-for-your-agent) with your signal, hardware budget, and acceptable misses and false alarms. No labels? Start with [BitLearn commissioning](docs/BITLEARN_COMMISSIONING.md).
+3. **Check fit, then give your agent a real problem.** Start with the [pre-build fit check](AGENTS.md#pre-build-fit-check). Paste the [first-model prompt](docs/GETTING_STARTED.md#prompt-for-your-agent) with your signal, hardware budget, and acceptable misses and false alarms. No labels? Start with [BitLearn commissioning](docs/BITLEARN_COMMISSIONING.md).
 
 Agents: follow [AGENTS.md](AGENTS.md) for package checks and schema discovery. Forge runs locally; for sensitive work, keep the data, toolchain, and agent inside your approved environment.
 
