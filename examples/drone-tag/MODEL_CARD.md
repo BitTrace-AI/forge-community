@@ -1,6 +1,6 @@
 # Drone Tag model card
 
-[Play on Windows](https://github.com/BitTrace-AI/forge-community/releases/tag/drone-tag) � [Rebuild guide](BUILD_GUIDE.md) � [Training methods](TRAINING_METHODS.md)
+[Play on Windows](https://github.com/BitTrace-AI/forge-community/releases/tag/drone-tag) | [Rebuild guide](BUILD_GUIDE.md) | [Training methods](TRAINING_METHODS.md)
 
 Drone Tag is a gate-racing simulator with six frozen Forge models running live on one AVR128DA48 Curiosity Nano. The Nano chooses routes and altitude lanes, reads pictures, chooses when to cross a gate, and supplies the arcade keys. The Windows game renders the world, supplies simulator observations, applies the keys, and judges the run.
 
