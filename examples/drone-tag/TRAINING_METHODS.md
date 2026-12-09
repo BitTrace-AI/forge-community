@@ -57,7 +57,7 @@ Halo was the hardest class. On 168 halo pictures Forge answered square. A reader
 
 ### Deciding when a gate is lined up
 
-For each axis the simulator takes the absolute offset from the scripted lineup point and computes `min(7, floor(4 x offset))`. The conservative teacher accepts x � 5, y � 1 and z � 3. The trainer sampled 512 labeled poses using seeds 81000-81031, then 256 separate development poses using 82000-82015. The sampling included poses just beyond each face of the ready box. These are synthetic pose seeds. The complete-round holdout below uses independent game layout seeds.
+For each axis the simulator takes the absolute offset from the scripted lineup point and computes `min(7, floor(4 x offset))`. The conservative teacher accepts x <= 5, y <= 1 and z <= 3. The trainer sampled 512 labeled poses using seeds 81000-81031, then 256 separate development poses using 82000-82015. The sampling included poses just beyond each face of the ready box. These are synthetic pose seeds. The complete-round holdout below uses independent game layout seeds.
 
 The raw three-axis model accepted only 31 of 128 positive development poses at its zero-false-positive operating point. A small metric learned on the training split did better. The trainer searched integer weights 1 through 8 for each axis and maximized the separation between the nearest opposite-class distance shells, normalized by the sum of the weights. It chose (2, 6, 3). The single native numeric head takes the maximum of the three weighted offsets and the binary graph learns the decision on that scalar.
 

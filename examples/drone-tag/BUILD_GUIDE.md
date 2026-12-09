@@ -1,6 +1,6 @@
 # Build a multi-model Drone Tag pilot with Forge
 
-[Windows game and firmware](https://github.com/BitTrace-AI/forge-community/releases/tag/drone-tag) � [Model card](MODEL_CARD.md) � [Detailed training methods](TRAINING_METHODS.md)
+[Windows game and firmware](https://github.com/BitTrace-AI/forge-community/releases/tag/drone-tag) | [Model card](MODEL_CARD.md) | [Detailed training methods](TRAINING_METHODS.md)
 
 Build an arcade race in which a small processor chooses game actions. The useful experiment is to train a separate model for each compact decision, then measure what happens when the decisions run together. Start with one gate and a complete rules-driven round. Expand to more geometry and more models after the reference loop works.
 
@@ -71,6 +71,6 @@ Apply requests transactionally. Reject wrong identity, malformed lengths, mismat
 2. **Instruction simulation and compiled footprint.** Replay representative board, picture, phase, and key requests through the AVR instructions. Compare replies to the native kernel. Use the linker and image tools to record abstract memory use and stack separately. Record clock, request type, and what timing excludes.
 3. **Physical board.** First confirm the firmware identity and short parity, exercising both decisions at lineup. Capture the number of actual matching replies and ticks. Run complete rounds on hardware before claiming that result on hardware. The shipped ZIP exposes the full comparison as **BitTrace-Drone-Tag.exe --verify-avr --port COM3**. If your Nano is on a different port, use that port.
 
-The bundled summary and [model card](MODEL_CARD.md) distinguish which checks ran in each environment. A restart from the middle of a race and an unplug during a pending decision are two small regression tests with outsized value.
+The release notes and linked [model card](MODEL_CARD.md) distinguish which checks ran in each environment. A restart from the middle of a race and an unplug during a pending decision are two small regression tests with outsized value.
 
 If adapting the pattern to a small FPGA, start with one exported decision and prove bit-for-bit replay before fitting more. Use the [published FPGA benchmark](../../benchmarks/sisfall-motion-classifier-mcu-fpga.md) for an example of target-specific evidence. This arcade build demonstrates the pipeline on the AVR128DA48.
