@@ -89,6 +89,7 @@ After a model is frozen, you can compare its raw decisions with [a fixed or evol
 ## Documentation and community
 
 - [Build a Lunar Lander pilot](examples/lunar-lander/BUILD_GUIDE.md) or read its [model card](examples/lunar-lander/MODEL_CARD.md). Train three arcade controls on Windows CPU and test what happens when they fly together.
+- [Build a Drone Tag pilot](examples/drone-tag/BUILD_GUIDE.md) or read its [six-model card](examples/drone-tag/MODEL_CARD.md). Trace route, camera, lineup, and keyboard decisions from a Windows simulator to one 8-bit Nano.
 
 - **[BitLearn: start with unlabeled recordings](docs/BITLEARN_COMMISSIONING.md):** Review the [multisignal runbook](docs/BITLEARN_MULTISIGNAL_RUNBOOK.md), [Ottawa worked comparison](docs/examples/OTTAWA_BITLEARN_REPLAY.md), and [synthetic example](examples/bitlearn-commissioning/README.md) before choosing training inputs.
 - **[Working with your agent](docs/WORKING_WITH_YOUR_AGENT.md):** Review signals, labels, and test design before training.
