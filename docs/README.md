@@ -25,6 +25,8 @@ The selected release's requirements and embedded instructions govern its support
 
 ## Worked examples
 
+- [Lunar Lander agent build guide](../examples/lunar-lander/BUILD_GUIDE.md) and [model card](../examples/lunar-lander/MODEL_CARD.md). Generate demonstrations, fit three controls and compare complete flights with the hand-written pilot. The guide includes failed attempts and the changes that improved landing rates.
+
 - [Ottawa bearing replay](examples/OTTAWA_BITLEARN_REPLAY.md): how provisional-label choices and multiscale views changed development results.
 
 - [Two sensor streams, one compact Forge health model](examples/AIR_HEALTH_COMPOSITION.md): Windows build, simulation results, and the persistence tradeoff.

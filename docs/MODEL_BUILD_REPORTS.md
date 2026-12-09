@@ -12,7 +12,7 @@ Start a discussion in [Model Build Reports](https://github.com/BitTrace-AI/forge
 
 ## Report outline
 
-Copy the outline below, replacing prompts with your own safe-to-share information. Report the final configuration for the stated result; an experiment history is not needed.
+Copy the outline below, replacing prompts with your own safe-to-share information. Report the final configuration for the stated result. When an attempt failed, include a short, reproducible account of the failure and the change you tested next.
 
 ### Goal and context
 
@@ -40,7 +40,9 @@ Retain actual field names and distinguish supplied settings from measured result
 
 ### Lessons and follow-up
 
-- What worked, what failed, and where the result might not generalize.
+- Give the baseline, one observed failure, the change you made and the outcome on comparable cases. Name the split and metric. Include a remaining failure or limit when known. If several things changed together, say so.
+- For a build others can repeat, link the public inputs or a generator, runnable commands and a known result. Identify any step that requires an unavailable helper. Keep private recordings and machine-specific details out of the example.
+- [Lunar Lander worked example](../examples/lunar-lander/BUILD_GUIDE.md) shows how a failed validation screen changed the training loop.
 - What was missing or confusing in the docs.
 - Related public docs, discussions, and issues, with credit to contributors.
 - Questions you welcome help with. Add later results or corrections to the same report.
