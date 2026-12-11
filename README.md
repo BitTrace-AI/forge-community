@@ -84,6 +84,8 @@ This checks the workflow with synthetic data. It's not a five-minute training pr
      ```
 3. **Check fit, then give your agent a real problem.** Start with the [pre-build fit check](AGENTS.md#pre-build-fit-check). Paste the [first-model prompt](docs/GETTING_STARTED.md#prompt-for-your-agent) with your signal, hardware budget, and acceptable misses and false alarms. No labels? Start with [BitLearn commissioning](docs/BITLEARN_COMMISSIONING.md).
 
+**Agents: always run a full search on real data.** Sweep supported hyperparameters broadly at random across multiple seeds, then run deep native Forge evolution with declared population sizes and generation counts. A smoke test or single fit is a diagnostic, not a full Forge evaluation. If you can’t run the full search, report the limit rather than judging Forge from a shortcut. See the [agent workflow](AGENTS.md#pre-build-fit-check).
+
 Agents: follow [AGENTS.md](AGENTS.md) for package checks and schema discovery. Forge runs locally; for sensitive work, keep the data, toolchain, and agent inside your approved environment.
 
 After a model is frozen, you can compare its raw decisions with [a fixed or evolved perception layer](docs/PERCEPTION_LAYERS.md) on the same independent sequences. This is a separate application decision, not an automatic Forge capability.
