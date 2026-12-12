@@ -46,12 +46,29 @@ Terms acceptance requiring my authority remains my decision.
    Start with a simple reference method for each sensor. Use what it reveals
    to design cheap bit-based Heads.
 
-3. For multiple sensors in a binary task, give each sensor group its own
-   Heads and evolved Columns. Select one LESO per group and feed their full
-   outputs in fixed order to one binary ESO. Start with a broad native
-   search, then use development results to narrow it. Report false alarms
-   and misses alongside accuracy. Keep the final test set untouched until
-   the design is frozen.
+3. For every real-data Forge build (single or multiple sensors, labeled,
+   partially labeled, or unlabeled), run a broad randomized hyperparameter
+   sweep across release-supported configurations and multiple distinct
+   native search seeds. Before fitting, declare the supported parameter
+   ranges, sampling seed, planned configurations and repeat seeds, per-stage
+   population sizes and generation budgets, total run/compute budget, and
+   stopping criteria. State the budget up front and proceed within approved limits.
+   Run deep, complete native evolution through all required stages; do not
+   replace it with a smoke test, token fit, hand-picked configuration, or
+   manual vote. Record planned and actual settings, completed and failed
+   runs, evaluations and stopping reasons. Narrow around repeatable gains
+   on development data. If results miss the job, diagnose errors and try
+   materially different supported configurations or inputs within budget.
+   If scope, compute, data, or release capabilities prevent a full search,
+   report the blocker and label results partial; do not silently reduce the
+   budget or judge Forge from a shortcut. Keep the final test set sealed
+   until the design is frozen. Report false alarms and misses with accuracy.
+
+   For multiple sensors in a supported binary task, give each sensor group
+   its own Heads and evolved Columns. Select one LESO per group and feed
+   their full outputs in fixed order to one binary ESO. For missing labels,
+   follow BitLearn commissioning and keep provisional targets distinct
+   from independently verified evidence.
 
 4. Freeze and export the model. Check exact replay against the export
    before touching hardware. Tell me whether we verified host replay, board
@@ -186,6 +203,8 @@ Use the embedded workflow instructions to choose an operation, prepare your inpu
 **Going from recordings to a first model:** Have your agent make a small adapter that turns raw recordings into the ordered input rows the release expects. Keep the split and input contract alongside it. If you adapt the synthetic example, replace the synthetic Head bindings, input files, provenance, and derived identities together; changing just the file path is not enough. Validate and size that request before fitting. Save a simple baseline and an explicit policy for tied scores before evaluating the frozen model.
 
 ### First real-data build checklist
+
+**Mandatory search gate for every real-data build:** Follow the [build decision path](../AGENTS.md#build-decision-path-all-real-data-projects). Before fitting, declare broad randomized hyperparameter ranges, the sampling seed, planned configurations and multiple native search seeds, population and generation budgets for each supported evolutionary stage, total compute/run limits, and stopping criteria. Run deep, complete native evolution; narrow on repeatable development gains and log actual settings, evaluations, failures and stops. If the approved budget or release cannot support a full search, report the blocker and mark the build partial, not a completed Forge evaluation. Synthetic smoke tests and frozen replay do not require retraining.
 
 1. **Define the input contract and split.** Map the original signals using the selected release’s bundled workflow and Head guides. Record input order, units, quantization, timing, and gap handling. Group or split chronologically as appropriate. Keep the final test data out of fitting and selection.
 2. **Let the agent size before it launches.** `workflow-validate` checks metadata, not capacity. If the selected executable advertises `workflow-size`, run `"$FORGE" workflow-size < workflow-request.json` before starting training. It reads pinned TRAIN inputs for known reservations but starts no fits or claims. Adjust only the named resource settings within the approved budget, regenerate the required request identities, and recheck. Sort and deduplicate Column primitive names before calculating their identity. Demo limits are not real-project defaults. Never shrink the evolutionary search to fit a quota. If sizing is not advertised, use that package’s bundled preflight guidance.
