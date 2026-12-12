@@ -12,6 +12,8 @@
 
 <br clear="all">
 
+**For coding agents:** Start with the [Forge design philosophy](docs/DESIGN_PHILOSOPHY.md) and [agent instructions](AGENTS.md). Benchmark current practice before training, run the full native search for real-data builds, and qualify the whole pipeline on the intended hardware.
+
 ## From a model to firmware
 
 Here's the call into a supported Forge C export. Your firmware gathers the samples and prepares the input in the format specified by the exported graph.
