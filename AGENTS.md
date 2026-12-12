@@ -28,6 +28,9 @@ Use these gates for labeled, partially labeled, and unlabeled builds. Follow [St
 
 If a useful reference misses the target budget, use what it measures as candidate Forge inputs, not just a score to beat. Compare the unchanged reference, a fixed rule on compact inputs, a benchmark-informed Forge build, and a broader Forge build where useful. Preserve the same holdout and measure actual target fit before preferring a tied or lower-scoring model. See the [benchmark-first workflow and audio examples](benchmarks/if-you-cant-beat-em-join-em.md).
 
+
+**Optional: use a loose teacher–student approach.** A working rule, DSP pipeline, or larger model can provide candidate measurements or training examples from its decisions. Keep the teacher as a baseline and distinguish teacher-generated labels from verified outcomes. Give Forge only inputs the deployed device can compute, run the full native search, and select on task outcomes rather than teacher agreement alone. For a controller, evaluate whole held-out runs. Count the complete target cost, including any teacher-derived feature extraction that must ship. If exact agreement is required, try a direct compact implementation first.
+
 ### Iterate toward a deployable model
 
 A full sweep is one development attempt, not the finish line. If the first result misses the job requirements, do not stop at reporting its score. Within the approved scope and budget, diagnose the miss, change tactics, and retest on development data. Keep the final holdout sealed.
