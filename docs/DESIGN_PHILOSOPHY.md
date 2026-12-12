@@ -12,4 +12,6 @@ Start with the job the device has to do. What can it observe? What decision shou
 
 **Judge the whole job on the hardware that has to do it.** Copying recorded actions is useful for debugging; scoring complete runs tests whether a controller can do the job. Matching the desktop proves the export behaves the same on the tested inputs; it doesn’t prove the device can keep up. Measure acquisition, preprocessing, memory, timing and inference together. A slightly lower score can be the better choice if it meets the requirements on the hardware you can ship. If nothing qualifies, say so.
 
+**Use Rust by default for new project code.** We prefer native Rust for demo apps, host tools and integrations we own. The target still makes the rules: keep the supported Forge export, use the SDK's required language, and keep scripts or simulator dependencies off the device unless the deployment calls for them. A working C interface is a good boundary, not a reason to rewrite it.
+
 The [agent instructions](../AGENTS.md) and [decision graph](agent/build-decision-graph.json) make the repeatable parts explicit. The [build reports](../benchmarks/README.md) show the experiments that taught us where judgment still matters.

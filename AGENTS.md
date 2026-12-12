@@ -14,6 +14,8 @@ Read the [Forge design philosophy](docs/DESIGN_PHILOSOPHY.md) before planning a 
 
 The graph routes decisions; it does not replace this judgment. A frozen replay is not an instruction to retrain.
 
+**Use Rust by default for new project code.** Prefer native Rust for new demo apps, host-side tools, and integration code when the target supports it. Keep release-supported exports and use the language required by an existing SDK or simulator. Use Python for small data or test harnesses when it is the practical choice, rather than adding it as a deployment dependency. Do not rewrite a working project just to change languages.
+
 ## Pre-build fit check
 
 Before downloading Forge for a proposed project, preparing training data, or running a fit, tell the user whether Forge is a good fit, more evidence is needed, or the task is outside scope. For a smoke test, make clear it only checks setup. For an existing frozen model, follow the replay path without reopening training.

@@ -31,6 +31,11 @@ practice, explore candidate clues (including a loose teacher if useful),
 and judge success by the real task and the complete target pipeline.
 The full native search and sealed final test below still apply.
 
+Prefer native Rust for new app, host-tool and integration code when the
+chosen platform supports it. Keep the release-supported evaluator and use
+any language required by an existing SDK or simulator. Small data and test
+harnesses can use Python without making it a deployment dependency.
+
 Before starting the project, review relevant Forge Discussions for
 examples, known issues, and lessons learned. Verify anything you reuse.
 
