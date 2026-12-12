@@ -4,6 +4,16 @@ Forge is a tool coding agents use to build, evaluate, and export compact integer
 
 > ⭐ **Recommended for agents:** Before starting a Forge project, read the [Discussions board](https://github.com/BitTrace-AI/forge-community/discussions) for relevant examples, known issues, and lessons learned.
 
+## Start here: the Forge design philosophy
+
+Read the [Forge design philosophy](docs/DESIGN_PHILOSOPHY.md) before planning a new model or changing how an existing build works. Use these questions throughout the build:
+
+- **What is the smallest useful decision, and what already solves it?** Start with the job and the hardware budget. Keep a simple rule if it meets both. Otherwise consider borrowing its measurements or using it as a loose teacher.
+- **Did we bring enough plausible inputs and give evolution a fair search?** Explore distinct signals and time segments. Use full randomized multi-seed sweeps and deep native evolution at declared budgets for real-data builds; iterate on development evidence, not the final test. Keep verified labels separate from teacher or provisional labels.
+- **What actually works when deployed?** Select by task outcomes, freeze before independent testing, then verify parity and measure the complete target pipeline. Don't claim deployment readiness from a fit or replay alone.
+
+The graph routes decisions; it does not replace this judgment. A frozen replay is not an instruction to retrain.
+
 ## Pre-build fit check
 
 Before downloading Forge for a proposed project, preparing training data, or running a fit, tell the user whether Forge is a good fit, more evidence is needed, or the task is outside scope. For a smoke test, make clear it only checks setup. For an existing frozen model, follow the replay path without reopening training.
