@@ -1,0 +1,15 @@
+# The BitTrace Forge Design Philosophy
+
+Start with the job the device has to do. What can it observe? What decision should it make? What happens if it gets that decision wrong or makes it too late? Answer those questions before choosing a model or a chip.
+
+**Keep the model’s job small.** Let ordinary code handle what it can: timing, bookkeeping, hard limits and straightforward rules. Use learning where the relationship between the measurements and the decision is hard to write down. Sometimes several small models with distinct jobs work better than one model trying to do everything. Test the combination before deciding whether the extra parts earn their keep.
+
+**Use what already works.** Start with the current practice or a credible simple rule. If it solves the job within budget, keep it. If it works but doesn’t fit, find out what makes it useful. Borrow its measurements, learn from its decisions, or use it as a loose teacher. Give Forge other plausible clues too. A student can disagree with its teacher; independent evidence tells us whether that disagreement helped.
+
+**Bring more clues than you expect to use.** Look across signals, time segments and ways of representing the same event. Treat your favorite explanation as a candidate, not the answer. If labels are incomplete, keep what you know, what you suspect and what you don’t know separate. A model finding a pattern doesn’t tell you what the pattern means.
+
+**Give evolution a real chance.** A smoke test tells you the tools work. To judge a model, run broad randomized searches across multiple seeds and give promising candidates enough population and generations to evolve. If the result falls short, look at the misses and try something meaningfully different. Stop when improvements stop mattering, the budget runs out, or the evidence can’t answer the question. Keep the final test out of those decisions.
+
+**Judge the whole job on the hardware that has to do it.** Copying recorded actions is useful for debugging; scoring complete runs tests whether a controller can do the job. Matching the desktop proves the export behaves the same on the tested inputs; it doesn’t prove the device can keep up. Measure acquisition, preprocessing, memory, timing and inference together. A slightly lower score can be the better choice if it meets the requirements on the hardware you can ship. If nothing qualifies, say so.
+
+The [agent instructions](../AGENTS.md) and [decision graph](agent/build-decision-graph.json) make the repeatable parts explicit. The [build reports](../benchmarks/README.md) show the experiments that taught us where judgment still matters.
