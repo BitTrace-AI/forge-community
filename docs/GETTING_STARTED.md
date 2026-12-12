@@ -24,6 +24,13 @@ costs me [what happens].
 Follow the agent instructions at:
 https://github.com/BitTrace-AI/forge-community/blob/main/AGENTS.md
 
+Read the Forge design philosophy before proposing a build:
+https://github.com/BitTrace-AI/forge-community/blob/main/docs/DESIGN_PHILOSOPHY.md
+Use it throughout: define the smallest useful decision, benchmark current
+practice, explore candidate clues (including a loose teacher if useful),
+and judge success by the real task and the complete target pipeline.
+The full native search and sealed final test below still apply.
+
 Before starting the project, review relevant Forge Discussions for
 examples, known issues, and lessons learned. Verify anything you reuse.
 
