@@ -74,6 +74,8 @@ An offline intake used only timestamps and acceleration from the public [Mobi-G 
 
 For multiple signals, use the [multisignal masks and execution runbook](BITLEARN_MULTISIGNAL_RUNBOOK.md). Declare separate Heads for distinct signals and temporal views as needed. Keep the complete native workflow, original ordered evidence and applicable LESO and ESO masks. Do not count a manual fusion rule, unmasked replay, or partially completed run as a complete Forge model.
 
+For every real-data Forge fit, including provisional-target experiments, follow the [mandatory search gate](GETTING_STARTED.md#first-real-data-build-checklist): broad randomized hyperparameter sweeps across multiple native search seeds, deep complete native evolution, and declared population, generation, run and compute budgets. The synthetic fixture grid below is a handoff demonstration, not a real-data search budget. Input-only commissioning does not require a fit.
+
 Run [the end-to-end Windows CPU example](../examples/bitlearn-commissioning/README.md#end-to-end-raw-waveform-to-trained-forge-model). You can stop after input preparation, with no labels and no Forge executable, or continue through training and a frozen holdout replay.
 
 1. **Start with raw samples.** The generator writes neutral recording IDs, split, sample index, timestamp and acceleration. The fit procedure does not use recording IDs or split as features. Twelve whole discovery recordings supply the waveform evidence; they are not used to train the classifier.
@@ -172,11 +174,25 @@ why you skipped any. Equalize budgets, freeze choices, and score on
 untouched groups. Leave unknowns explicit and explain what additional
 measurement or independent review would resolve them.
 
+If building Forge on real recordings, whether targets are verified or
+provisional, follow the repository's AGENTS.md and the selected release's
+schema. Run a broad randomized hyperparameter sweep over supported ranges
+with multiple distinct native search seeds, followed by deep, complete
+native evolution and refinement on repeatable development gains. Declare
+parameter ranges, sampling and run seeds, planned configuration count,
+per-stage population and generation budgets, total run/compute limits,
+and stopping criteria before fitting. Record actual runs, evaluations,
+failures and stops. Feature discovery alone is not model search. Never
+substitute a token fit or manual vote; if the full search is blocked,
+report why and mark the results partial rather than judging Forge.
+
 Hand back a coverage card, search record, frozen input recipe, comparison,
 and recommendation. If verified labels exist, prepare a release-compatible
-Forge workflow and report whether its frozen holdout meets the job. Before
-deployment, tune and separately qualify a causal persistence policy on
-continuous recordings; report event misses, false alerts and delay.
+Forge workflow and report whether its frozen holdout meets the job. With
+provisional targets, report proxy agreement separately from verified job
+accuracy; do not claim a validated classifier without independent evidence.
+Before deployment, tune and separately qualify a causal persistence policy
+on continuous recordings; report event misses, false alerts and delay.
 Work locally. Do not modify a deployed detector or share data, models
 or private artifacts. Use only documented commands if building Forge.
 ```
