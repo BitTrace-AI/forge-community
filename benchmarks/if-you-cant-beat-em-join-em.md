@@ -11,6 +11,8 @@ Use the benchmark twice: first as the baseline you have to match, then as a sour
 
 ## Use a reference as a loose teacher
 
+**Distillation into an integer-native model** is one way to use a learned teacher. Quantization lowers numeric precision in a model. In this workflow, Forge instead evolves a separate integer model from examples of the teacher's behavior; it does not round or copy the teacher's weights. Use teacher decisions, or richer outputs where supported, as supervision on development data. If you only borrow measurements or train directly on verified labels, describe that workflow as such rather than calling it distillation.
+
 Use this option when the reference is useful but too expensive to deploy, or when it can cheaply generate informative development examples. Choose the lightest useful handoff:
 
 - **Borrow measurements.** Turn the reference's signals into candidate Heads. Supply additional hardware-feasible clues and let Forge choose on development data.
