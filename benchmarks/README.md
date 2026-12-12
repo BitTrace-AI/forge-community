@@ -4,6 +4,7 @@ These summaries collect public experiments on 8-bit microcontrollers, FPGA logic
 
 | Engineering problem | Evidence | Main limitation |
 | --- | --- | --- |
+| [Gymnasium LunarLander-v3: benchmark-guided integer policy](gymnasium-lunarlander-v3.md) | Forge averaged 264.46 over 1,024 paired held-out resets; stock Farama 238.23; selected DQN 243.70. | No clear gain over matched tuned rules (265.07). Simulator only; independent rerun pending. |
 | [Flying Lunar Lander with three Forge models](../examples/lunar-lander/MODEL_CARD.md) | Desktop pilots landed 511/512 (Forge) and 443/512 (original Rule) on paired layouts. A physical AVR matched all three outputs on 828 ticks in one separate flight. | The desktop result includes hand-designed guidance and stronger demonstrations. [Training loop and failed attempts](../examples/lunar-lander/BUILD_GUIDE.md) |
 | [Classifying handwritten digits on an 8-bit AVR Nano](mnist-digit-recognition-avr-nano.md) | 95.53% on 10,000 official test images on desktop; 128/128 selected images matched the desktop on the AVR128DA48 Nano. | Experimental Forge configuration; not a full on-chip accuracy test. |
 | [Classifying recorded fall motion on an 8-bit MCU and FPGA](sisfall-motion-classifier-mcu-fpga.md) | Physical bench replay; MCU replay firmware used 6,666 bytes of flash and 1,644 bytes of static SRAM. | Prepared windows look ahead; replay parity is not live fall detection. |
