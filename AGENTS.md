@@ -43,6 +43,8 @@ If a useful reference misses the target budget, use what it measures as candidat
 
 **Optional: use a loose teacher–student approach.** A working rule, DSP pipeline, or larger model can provide candidate measurements or training examples from its decisions. Keep the teacher as a baseline and distinguish teacher-generated labels from verified outcomes. Give Forge only inputs the deployed device can compute, run the full native search, and select on task outcomes rather than teacher agreement alone. For a controller, evaluate whole held-out runs. Count the complete target cost, including any teacher-derived feature extraction that must ship. If exact agreement is required, try a direct compact implementation first.
 
+**For a stand-alone simulator benchmark**, pin the environment and settings, reserve whole final episodes, and score each frozen policy on the same reset seeds. If Forge inherits tuned guidance, compare against a rules-only controller with that same guidance to isolate what learning added. Internal verification and independent reproduction are separate from export parity and physical target fit. The benchmark can be complete without a board; do not report it as deployment-qualified. See the [Gymnasium LunarLander-v3 worked example](benchmarks/gymnasium-lunarlander-v3.md).
+
 ### Iterate toward a deployable model
 
 A full sweep is one development attempt, not the finish line. If the first result misses the job requirements, do not stop at reporting its score. Within the approved scope and budget, diagnose the miss, change tactics, and retest on development data. Keep the final holdout sealed.

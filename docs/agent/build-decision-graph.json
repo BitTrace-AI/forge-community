@@ -15,7 +15,8 @@
         "smoke_test": "smoke_only",
         "unclear": "need_evidence",
         "novel_real_data_problem": "forge_fit",
-        "software_or_general_purpose_ai": "outside_forge_scope"
+        "software_or_general_purpose_ai": "outside_forge_scope",
+        "simulator_benchmark": "benchmark_plan"
       }
     },
     "forge_fit": {
@@ -55,16 +56,18 @@
       "type": "decision",
       "question": "What evidence supports the labels for the intended output?",
       "before": [
-        "Define decision and deployment limits; benchmark current practice and a simple rule where possible.",
-        "Split by independent recording group and seal final test. Do broad EDA and propose diverse, feasible Heads across signals, time scales, frequency and shape."
+        "Define the decision, evaluation scope, and any applicable deployment limits; benchmark current practice and a simple rule where possible.",
+        "Split by independent units (recordings, people, machines, or complete episodes) and seal the final test. Do broad EDA and propose diverse, feasible Heads across available signals, time scales, frequency and shape where relevant."
       ],
       "references": [
-        "docs/BITLEARN_COMMISSIONING.md"
+        "docs/BITLEARN_COMMISSIONING.md",
+        "benchmarks/if-you-cant-beat-em-join-em.md"
       ],
       "transitions": {
         "verified_labels": "search_readiness",
         "grounded_provisional_labels": "search_readiness",
-        "missing_or_partial_unresolved": "need_evidence"
+        "missing_or_partial_unresolved": "need_evidence",
+        "teacher_actions": "teacher_evidence"
       }
     },
     "search_readiness": {
@@ -85,7 +88,7 @@
         "Let Forge select among candidate Heads using development evidence. Record budgets, failures, and stopping criteria. Freeze model, preprocessing and alert policy before final scoring."
       ],
       "transitions": {
-        "completed_and_frozen": "qualification",
+        "completed_and_frozen": "evaluation_scope",
         "incomplete": "search_blocked"
       }
     },
@@ -129,6 +132,55 @@
     "no_deployment": {
       "type": "terminal",
       "action": "Recommend no deployment. Identify the failed requirements and the next independent evidence or redesign needed."
+    },
+    "benchmark_plan": {
+      "type": "decision",
+      "question": "Can the simulator benchmark be scoped and evaluated on independent outcomes?",
+      "before": [
+        "Pin the simulator and settings, public observations, baselines, metrics and independent development and final episodes. Seal final resets before tuning. A benchmark is not deployment authorization."
+      ],
+      "transitions": {
+        "protocol_ready": "label_evidence",
+        "missing_decisive_evidence": "need_evidence"
+      }
+    },
+    "teacher_evidence": {
+      "type": "decision",
+      "question": "Can the student be judged by task outcomes independently of teacher agreement?",
+      "before": [
+        "Teacher outputs are training targets, not verified outcomes. Keep the unchanged teacher and, when guidance or preprocessing changed, include a matched rules-only control. In interactive environments select and score complete episodes with the candidate taking its own actions."
+      ],
+      "references": [
+        "benchmarks/gymnasium-lunarlander-v3.md"
+      ],
+      "transitions": {
+        "independent_outcome_defined": "search_readiness",
+        "teacher_agreement_only": "need_evidence"
+      }
+    },
+    "evaluation_scope": {
+      "type": "decision",
+      "question": "What evidence is required to finish the authorized work?",
+      "transitions": {
+        "benchmark_only": "benchmark_evidence",
+        "deployment": "qualification",
+        "unclear": "need_evidence"
+      }
+    },
+    "benchmark_evidence": {
+      "type": "decision",
+      "question": "Is the frozen benchmark complete and reproducible in the pinned environment?",
+      "before": [
+        "Use shared untouched evaluation units; for controllers run closed loop from the same reset seeds. Report independent reproduction, internal reproduction, export parity, and physical target fit separately. A simulator benchmark does not require a physical target."
+      ],
+      "transitions": {
+        "verified_in_scope": "benchmark_complete",
+        "missing_decisive_evidence": "need_evidence"
+      }
+    },
+    "benchmark_complete": {
+      "type": "terminal",
+      "action": "Report the frozen simulator results and comparisons with their limits. Say what can be rerun, by whom, and what remains unverified. Do not claim deployment readiness."
     }
   }
 }

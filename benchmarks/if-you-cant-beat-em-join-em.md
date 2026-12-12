@@ -33,3 +33,7 @@ Report three things separately: **decision quality**, **frozen export parity**, 
 - [Water-pipe leak screening with acoustic recordings](water-pipe-acoustic-leak-screening.md): follow two failed transfer tests, the diagnostics that changed the experiment, and the frozen candidate that cleared 95% on a small logger-group screen but not under higher gain.
 
 If the recordings do not have reliable labels, use [BitLearn commissioning](../docs/BITLEARN_COMMISSIONING.md) and keep provisional labels separate from verified outcomes. Use the [report guide](../docs/MODEL_BUILD_REPORTS.md) before sharing any result.
+
+## Worked control example
+
+[Gymnasium LunarLander-v3](gymnasium-lunarlander-v3.md) shows supervised imitation of a hand-written teacher, recovery-state coverage, and a whole-episode evaluation. A fixed controller given the same tuned guidance found no clear extra return from the learned decision stage.
