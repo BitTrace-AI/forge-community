@@ -15,6 +15,8 @@ We built a hybrid with the existing **Forge CPU v1.0.1 API**. The application ha
 3. **Turn comparisons into votes.** Our Rust application evolved 256 BitTrace tables. Four yes/no comparisons of features form each table’s four-bit address. That address selects one of 16 rows of votes for the six commands and “other.”
 4. **Score each candidate.** Each word has a fresh Forge graph with four 64-bit inputs, called heads. They describe support for the word, competition, votes from groups of tables and selected address patterns. The last head can preserve a difference that disappears when votes are added. Each graph returns a signed margin for its word.
 
+To build a similar system on your own recordings, use the [hybrid signal build and trace guide](../docs/HYBRID_SIGNAL_BUILD_AND_TRACE.md). It gives controls for each stage and a synthetic trace you can reproduce without the private artifacts.
+
 ## Following one false accept
 
 The 64 matched pairs came from aligned LibriSpeech excerpts, where word boundaries can be imperfect. For a closer look we used a **separate** set of isolated words from six readers in the Auditory English Lexicon Project. Each reader’s “stop” outranked their “stock.” All six “stock” clips still passed as “stop,” even at the stricter cutoff.

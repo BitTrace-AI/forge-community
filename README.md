@@ -94,6 +94,8 @@ After a model is frozen, you can compare its raw decisions with [a fixed or evol
 
 ## Documentation and community
 
+[Build and trace a hybrid signal model](docs/HYBRID_SIGNAL_BUILD_AND_TRACE.md): compare feature views, compact Forge readouts and application acceptance. Replay a frozen error to see which bits changed the score and why the app accepted or rejected it.
+
 - [Build a Lunar Lander pilot](examples/lunar-lander/BUILD_GUIDE.md) or read its [model card](examples/lunar-lander/MODEL_CARD.md). Train three arcade controls on Windows CPU and test what happens when they fly together.
 - [Build a Drone Tag pilot](examples/drone-tag/BUILD_GUIDE.md) or read its [six-model card](examples/drone-tag/MODEL_CARD.md). Trace route, camera, lineup, and keyboard decisions from a Windows simulator to one 8-bit Nano.
 
