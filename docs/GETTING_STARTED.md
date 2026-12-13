@@ -36,7 +36,10 @@ https://github.com/BitTrace-AI/forge-community/blob/main/docs/HYBRID_SIGNAL_BUIL
 Before refitting, replay a miss and contrast on the frozen pipeline.
 Reconcile the evidence entering the Heads, surviving the mask, and moving
 scores. Test acceptance separately on the same scores. Change one layer
-at a time and compare at a matched false-alert budget.
+at a time and compare at a matched false-alert budget. For a challenger,
+compare both frozen models on the same cases. Align feature and bit
+definitions, pinpoint which intermediate differences changed the result,
+and confirm a targeted edit on fresh development cases.
 
 Prefer native Rust for new app, host-tool and integration code when the
 chosen platform supports it. Keep the release-supported evaluator and use
