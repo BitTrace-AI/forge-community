@@ -12,6 +12,7 @@ Forge is designed for AI agents. Humans can copy the [synthetic-test prompt](GET
 | Start with unlabeled recordings and turn verified evidence into Forge inputs | [BitLearn commissioning](BITLEARN_COMMISSIONING.md) |
 | Execute a multisignal BitLearn build without skipping masks or stages | [Multisignal masks and execution](BITLEARN_MULTISIGNAL_RUNBOOK.md) |
 | Reuse the measurements behind a strong benchmark, then improve or shrink the pipeline | [If you can't beat 'em, join 'em](../benchmarks/if-you-cant-beat-em-join-em.md) |
+| Assemble a hybrid signal model and diagnose a frozen decision before retraining | [Hybrid signal build and trace guide](HYBRID_SIGNAL_BUILD_AND_TRACE.md) |
 | Compare fixed and evolved perception-layer policies downstream of Forge | [Perception layers](PERCEPTION_LAYERS.md) |
 | Give an agent your goal, signals, target hardware, and error costs | [First-model prompt](GETTING_STARTED.md#prompt-for-your-agent) |
 | Resume work with a project's recorded Forge version | [Continue an existing project](UPDATING.md#continue-an-existing-project) |
