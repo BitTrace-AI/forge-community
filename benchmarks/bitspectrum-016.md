@@ -98,7 +98,24 @@ On Windows, an independent Rust reader reproduced 13 output fields on all 45,150
 
 The selected model occupies **89,246 bytes** in storage. The optimized AVR128DA48 test image, including the model, linked at **93,738 bytes of flash and 12,467 bytes of static RAM**. This exceeds the original project goal of 64 KiB for the entire firmware, even before adding capture and spectral preprocessing. That leaves 3,917 bytes of RAM for the stack and everything else. A full two-second desktop audio buffer alone would take 64,000 bytes.
 
-The AVR instruction simulator matched 24 fields on 130 inputs. For the 129 active inputs, the median was **16,307,951 cycles**, about **0.68 seconds at 24 MHz**. The bit decisions alone took about 17 ms. Most of the time went to the encoder. Timing started with spectral bytes and an activity flag already prepared. Capture, spectral preprocessing and I/O are outside that number. We didn’t run 016 on a physical board or measure peak stack use.
+The AVR instruction simulator matched 24 fields on 130 inputs. For the 129 active inputs, the median was **16,307,951 cycles**, about **0.68 seconds at 24 MHz**. The bit decisions alone took about 17 ms. Most of the time went to the encoder. Timing started with spectral bytes and an activity flag already prepared. Capture, spectral preprocessing and I/O are outside that number. This initial test was simulation-only and did not measure peak stack. See the physical-board follow-up below.
+
+## Hardware follow-up: physical Nano replay and live headset check
+
+**December 13, 2026.** On a physical AVR128DA48 Curiosity Nano, the frozen 016 model matched Windows on **152/152 prepared inputs** and **3,648/3,648 decision and score fields**, with no mismatches or retries. The board reproduced the model’s errors: it accepted 63/64 “stop” excerpts and falsely accepted 50/64 “stock” excerpts as “stop.” These selected development inputs test implementation agreement, not recognition accuracy on new speech.
+
+Windows supplied an activity flag and prepared spectral features. The Nano ran the encoder, evolved tables, Forge readout and final acceptance rule.
+
+| Physical replay, 151 active inputs | Median |
+|---|---:|
+| Encoder, Nano hardware timer | 796.355 ms |
+| Bit decisions and acceptance, Nano hardware timer | 19.739 ms |
+| Combined on Nano | 816.093 ms |
+| Windows request through verified reply, including serial transfer | 923.737 ms |
+
+The simulator took 704.012 ms on these same inputs. The physical result was 15.9% slower. The encoder accounted for about 98% of measured on-chip time. The physical replay image used **95,514 bytes of flash** and **12,625 bytes of static SRAM**. It fit this chip, but exceeded the original **64 KiB whole-firmware goal** by 29,978 bytes. Peak stack was not measured.
+
+We also tried the display-only split system with a live push-to-talk headset. Windows captured and prepared the audio; the Nano ran inference and returned the result. That was an informal smoke test, with no saved live accuracy or latency sample. Neither test demonstrates standalone microphone capture or spectral processing on the Nano. The official holdout remained sealed.
 
 ## Why the demo only displays a word
 
