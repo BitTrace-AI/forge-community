@@ -31,6 +31,13 @@ practice, explore candidate clues (including a loose teacher if useful),
 and judge success by the real task and the complete target pipeline.
 The full native search and sealed final test below still apply.
 
+For a hybrid build or a hard miss, follow:
+https://github.com/BitTrace-AI/forge-community/blob/main/docs/HYBRID_SIGNAL_BUILD_AND_TRACE.md
+Before refitting, replay a miss and contrast on the frozen pipeline.
+Reconcile the evidence entering the Heads, surviving the mask, and moving
+scores. Test acceptance separately on the same scores. Change one layer
+at a time and compare at a matched false-alert budget.
+
 Prefer native Rust for new app, host-tool and integration code when the
 chosen platform supports it. Keep the release-supported evaluator and use
 any language required by an existing SDK or simulator. Small data and test
