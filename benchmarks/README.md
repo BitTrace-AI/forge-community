@@ -15,6 +15,8 @@ These summaries collect public experiments on 8-bit microcontrollers, FPGA logic
 | [Matching a fan-audio benchmark with compact 8-bit inference](fan-audio-compact-inference.md) | 97.49% host proxy balanced accuracy for the flashed candidate; [physical Nano replay](fan-audio-compact-inference.md#physical-board-replay) matched Windows, with 3 × 48,000 paced samples and zero drops. | Physical AVR128DA48 Nano replay | Synthetic proxy, no official evaluation or live microphone; reference not measured on the board. |
 | [Screening water-pipe leaks from acoustic recordings](water-pipe-acoustic-leak-screening.md) | Simple energy won two transfer splits; Forge caught 6/6 leak groups with 0/3 false alerts in a small third screen. | Host evaluation; board fit not verified | Logger groups are not verified independent sites; gain sensitivity and board fit remain open. |
 
+| [BitSpectrum 016: six spoken commands](bitspectrum-016.md) | The physical Nano matched Windows on 152/152 prepared inputs, including the same false accepts. | Physical AVR128DA48 Nano replay | Windows prepared the spectra; this was not live microphone processing on the Nano or a speech accuracy test. |
+| [Drone Tag: six models in an arcade simulator](../examples/drone-tag/MODEL_CARD.md) | The firmware kernel completed 192/192 held-out rounds on Windows. A separate physical Nano check matched selected route, camera, and pilot replies in the first 36 simulation ticks per map. | Short physical AVR128DA48 check | The complete-round count came from Windows, not from full Nano runs. |
 | [Hydraulics: valve cycle monitoring](https://github.com/BitTrace-AI/forge-community/discussions/8) | The frozen build matched the host on 41 prepared synthetic inputs on each board. | Physical AVR128DA48 and Tang Nano 9K FPGA replay | Cycle alignment and live acquisition were not verified. |
 
 ## How to use these results
@@ -25,6 +27,6 @@ These summaries collect public experiments on 8-bit microcontrollers, FPGA logic
 - **Replay parity** checks whether a frozen model agrees with its reference on the same inputs. Report unique inputs separately from repeats and stage checks.
 - **Hardware fit** requires measuring the actual build. List preprocessing, buffers, stack, timing scope, and FPGA resource usage where available. A median is not a worst-case deadline guarantee.
 
-Planning a build? Start with [Get started](../docs/GETTING_STARTED.md) and [instructions for coding agents](../AGENTS.md). See [all public build reports](https://github.com/BitTrace-AI/forge-community/discussions/categories/show-and-tell), for additional examples.
+Planning a build? Start with [Get started](../docs/GETTING_STARTED.md) and [instructions for coding agents](../AGENTS.md). See [all public build reports](https://github.com/BitTrace-AI/forge-community/discussions/categories/show-and-tell) for additional examples.
 
 Contribute a result using the [Model Build Report guide](../docs/MODEL_BUILD_REPORTS.md). Share measured outcomes and cleared build-input fields, not model contents, layer descriptions, weights, private source, or raw data.
