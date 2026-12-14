@@ -8,7 +8,9 @@
 
 **Forge is not a coding assistant, chatbot, or app generator.** Your coding agent writes the software around the model. Forge learns a specific decision inside it, such as “Does this vibration window look abnormal?” If you don't have a defined input and a decision you can test, use the [pre-build fit check](AGENTS.md#pre-build-fit-check) before starting.
 
-**[Windows download](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows) · [Linux download](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1) · [5-minute quickstart](#start-with-your-agent) · [Benchmarks](benchmarks/README.md) · [Documentation](docs/README.md) · [Licensing](#availability-and-terms)**
+**Get started:** [Windows](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows) · [Linux](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1) · [5-minute quickstart](#start-with-your-agent)
+
+**Explore:** [Benchmarks](benchmarks/README.md) · [Documentation](docs/README.md) · [Licensing](#availability-and-terms)
 
 <br clear="all">
 
@@ -94,8 +96,7 @@ After a model is frozen, you can compare its raw decisions with [a fixed or evol
 
 ## Documentation and community
 
-[Build and trace a hybrid signal model](docs/HYBRID_SIGNAL_BUILD_AND_TRACE.md): compare feature views, compact Forge readouts and application acceptance. Replay a frozen error to see which bits changed the score and why the app accepted or rejected it.
-
+- **[Trace a model decision](docs/HYBRID_SIGNAL_BUILD_AND_TRACE.md):** Replay a miss or false alarm to see where the signal was lost and what to tune next. The guide uses a model that combines Forge with ordinary signal-processing code.
 - [Build a Lunar Lander pilot](examples/lunar-lander/BUILD_GUIDE.md) or read its [model card](examples/lunar-lander/MODEL_CARD.md). Train three arcade controls on Windows CPU and test what happens when they fly together.
 - [Build a Drone Tag pilot](examples/drone-tag/BUILD_GUIDE.md) or read its [six-model card](examples/drone-tag/MODEL_CARD.md). Trace route, camera, lineup, and keyboard decisions from a Windows simulator to one 8-bit Nano.
 
