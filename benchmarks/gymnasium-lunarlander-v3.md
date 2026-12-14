@@ -2,6 +2,8 @@
 
 **Verification status:** BitTrace verified the frozen benchmark and checked export parity in replay. Independent full-policy reproduction is pending. This is a headless simulator study, not the [playable Lunar Lander arcade demo](../examples/lunar-lander/MODEL_CARD.md) or a physical flight test.
 
+**What you can rerun:** The [public example](../examples/gymnasium-lunarlander-v3/) reruns the stock baseline and lets you recalculate the reported standard-gravity comparisons from the published episode results. It does not include the frozen Forge evaluator or reproduce the high-gravity follow-up. An independent rerun of the Forge policy is still pending.
+
 ## What worked
 
 Use the benchmark twice: keep the stock pilot as a reference, then use its decisions as training targets. The teacher was Farama's **hand-written heuristic**. The DQN was trained separately and used only as a comparator. This is supervised imitation into a separate integer-native policy, not quantization and not distillation from an RL teacher.
