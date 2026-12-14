@@ -51,7 +51,7 @@ This is a binary C graph example, not the interface for every export. For FPGA w
 | **Classical DSP or a threshold** | A known signal feature or simple rule is a good starting point. Keep it if it meets your false-alarm, missed-event, and timing limits on unseen data. |
 | **TensorFlow Lite Micro** | You have a suitable quantized neural model and the supported operators, runtime, and buffers fit the target. |
 
-Compare candidates on the same held-out data, then measure the full inference path on your target. The Forge examples below show what ran and what was measured; they are not head-to-head results.
+Compare candidates on the same held-out data, then measure the full inference path on your target. The Forge examples below show what ran and what was measured; they are not head-to-head results. For your own comparison, try a hand-written rule, a compact conventional model, and Forge. Give them the same held-out recordings and hardware, compare at the same false-alert budget, and include preprocessing, buffering, and runtime cost.
 
 ## Hardware and footprint comparison
 
@@ -74,7 +74,7 @@ This checks the workflow with synthetic data. It's not a five-minute training pr
 
 1. **Download and verify.** Start with the CPU package for [Windows x64](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows) or [Linux x86-64](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1). Compare the ZIP's SHA-256 with its published checksum before extracting. [Platform instructions](docs/DOWNLOADS.md#after-downloading).
 2. **Run a synthetic model.**
-   - **Windows:** Open PowerShell in the extracted [Windows CPU starter](examples/windows-cpu-starter/README.md) folder. Use your path to the separately extracted Forge executable. No WSL or Python needed.
+   - **Windows:** You need two ZIPs: the **Windows CPU executable ZIP** from the [Windows release](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows) and the [pinned starter ZIP](https://github.com/BitTrace-AI/forge-community/archive/a214554af899b3a53aa9777866ade26199712725.zip). Verify the executable ZIP before extracting, then extract the two ZIPs separately. Open PowerShell in `examples\windows-cpu-starter` inside the starter extract. Use the full path to your separately extracted `forge.exe`. No WSL or Python needed. The Windows executable is unsigned; [see verification and security guidance](docs/DOWNLOADS.md#after-downloading).
 
      ```powershell
      .\Start-ForgeSample.ps1 -ForgeExe 'C:\Forge\forge.exe'
