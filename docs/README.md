@@ -6,6 +6,8 @@ Forge is designed for AI agents. Humans can copy the [synthetic-test prompt](GET
 
 | Your next step | Guide |
 | --- | --- |
+| Build a classifier with several states or events | [Multiclass sensor guide](MULTICLASS_SENSOR_GUIDE.md) |
+| Practice composing three binary decisions | [Windows vibration exercise](../examples/multiclass-sensor/README.md) |
 | Find something to try with Forge | [What can I build with BitTrace Forge?](WHY_FORGE.md) |
 | Try Forge without a personal dataset | [Synthetic smoke test](GETTING_STARTED.md#run-the-synthetic-smoke-test) |
 | Understand your data and plan the work with your agent | [Working with your agent](WORKING_WITH_YOUR_AGENT.md) |
@@ -25,6 +27,8 @@ The selected release's requirements and embedded instructions govern its support
 [Download the BitLearn reference ZIP](downloads/BitLearn-Agent-Docs.zip) for a local copy of the guides and worked comparison. For scripts, download the [separate synthetic example ZIP](../examples/bitlearn-commissioning/BitLearn-Synthetic-Example.zip).
 
 ## Worked examples
+
+- [A five-activity classifier on Movesense Flash](../benchmarks/movesense-multiclass.md). Follow a custom build from signal selection and compact scoring through disconnected recording and phone retrieval.
 
 - [Gymnasium LunarLander-v3](../benchmarks/gymnasium-lunarlander-v3.md): teacher-guided training, a matched-rule control, and a headless baseline example.
 

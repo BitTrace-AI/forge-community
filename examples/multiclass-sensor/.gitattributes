@@ -1,0 +1,2 @@
+# The input plan includes a digest of the feature extractor.
+src/features.rs text eol=lf

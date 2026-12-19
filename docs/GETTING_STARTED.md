@@ -12,6 +12,8 @@ You don’t need to be a data scientist. [Working with your agent](WORKING_WITH_
 
 Copy this prompt into your coding agent and replace the bracketed details. Give it access to your approved Forge package and an authorized workspace; describe sensitive data without pasting it into a public post. Use [Get Forge](DOWNLOADS.md) if you do not have a package.
 
+For several classes or a stream of changing states, use the [multiclass prompt](MULTICLASS_SENSOR_GUIDE.md#a-brief-to-give-your-agent). To practice first, try the [synthetic three-class exercise](../examples/multiclass-sensor/README.md) with the Windows CPU package and Rust.
+
 This first-model prompt includes a proposed workflow for multiple sensors in a binary task. The agent must check that your release supports it before use. The remaining sections provide setup and command reference; the instructions shipped with your selected executable govern that version.
 
 ```text

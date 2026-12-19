@@ -64,10 +64,35 @@
         "benchmarks/if-you-cant-beat-em-join-em.md"
       ],
       "transitions": {
-        "verified_labels": "search_readiness",
-        "grounded_provisional_labels": "search_readiness",
+        "verified_labels": "output_structure",
+        "grounded_provisional_labels": "output_structure",
         "missing_or_partial_unresolved": "need_evidence",
         "teacher_actions": "teacher_evidence"
+      }
+    },
+    "output_structure": {
+      "type": "decision",
+      "reference": "docs/MULTICLASS_SENSOR_GUIDE.md",
+      "question": "Which decisions must the application make at each observation?",
+      "transitions": {
+        "exclusive_multiclass": "multiclass_plan",
+        "simultaneous_labels": "multiclass_plan",
+        "other_defined_task": "search_readiness",
+        "unclear": "need_evidence"
+      }
+    },
+    "multiclass_plan": {
+      "type": "decision",
+      "reference": "docs/MULTICLASS_SENSOR_GUIDE.md#3-choose-a-route-the-release-supports",
+      "question": "Is there a supported training and export route for the intended scope and a way to test the combined decision?",
+      "before": [
+        "Define the classes, rivals, tie and unknown behavior, class-specific costs and whether the user needs state changes or individual clips.",
+        "For streams, test startup, missing cues, stale observations, short events and saved output. Identify custom arbitration and confirmation logic. Check the cost of all graphs and buffers."
+      ],
+      "transitions": {
+        "supported_and_testable": "search_readiness",
+        "missing_evidence": "need_evidence",
+        "unsupported_or_unknown": "search_blocked"
       }
     },
     "search_readiness": {
@@ -154,7 +179,7 @@
         "benchmarks/gymnasium-lunarlander-v3.md"
       ],
       "transitions": {
-        "independent_outcome_defined": "search_readiness",
+        "independent_outcome_defined": "output_structure",
         "teacher_agreement_only": "need_evidence"
       }
     },

@@ -8,6 +8,8 @@
 
 **Forge is not a coding assistant, chatbot, or app generator.** Your coding agent writes the software around the model. Forge learns a specific decision inside it, such as “Does this vibration window look abnormal?” If you don't have a defined input and a decision you can test, use the [pre-build fit check](AGENTS.md#pre-build-fit-check) before starting.
 
+**Why use a coding agent?** You know which mistakes matter. Your agent can turn that knowledge into experiments, compare signal windows, trace a missed event and measure what fits on your chip. You review the tradeoffs and decide what goes into the product.
+
 **Get started:** [Windows](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1-windows) · [Linux](https://github.com/BitTrace-AI/forge-community/releases/tag/v1.0.1) · [5-minute quickstart](#start-with-your-agent)
 
 **Explore:** [Benchmarks](benchmarks/README.md) · [Documentation](docs/README.md) · [Licensing](#availability-and-terms)
@@ -15,6 +17,8 @@
 <br clear="all">
 
 **For coding agents:** Start with the [Forge design philosophy](docs/DESIGN_PHILOSOPHY.md) and [agent instructions](AGENTS.md). Benchmark current practice before training, run the full native search for real-data builds, and qualify the whole pipeline on the intended hardware.
+
+**Working with several classes?** Follow the [multiclass sensor guide](docs/MULTICLASS_SENSOR_GUIDE.md), run a [three-class Windows exercise](examples/multiclass-sensor/README.md) or see [a five-activity classifier on Movesense Flash with offline retrieval](benchmarks/movesense-multiclass.md).
 
 ## From a model to firmware
 

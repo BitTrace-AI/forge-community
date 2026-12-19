@@ -91,6 +91,12 @@ Determinism makes the comparison repeatable: pin Model A, Model B, their input c
 
 A useful review note is short: **case → shared inputs → first meaningful difference → exact change in score and decision → proposed edit → fresh result.** This accounts for what the model computed. It does not give every bit a human-meaningful label or establish what caused the underlying physical event.
 
+### When the wrong class wins
+
+Replay the true class and its strongest rival on the same hard case and a nearby success. Identify the first difference that changes their order or eligibility. In a shared scorer, account for the signed gap between the two. For separate binary models, test each decision and the caller’s conflict rule. Scores from different models need a common calibration before direct comparison.
+
+Test a specialist with the base frozen. Count corrected and newly lost decisions, eligible cases, cases the gate never reached, and unrelated classes that changed. Also compare the ordered event log. The [Movesense report](../benchmarks/movesense-multiclass.md) shows how a correct decision could disappear in the recorder. See the [diagnostic table](MULTICLASS_SENSOR_GUIDE.md#5-trace-a-miss-before-changing-the-model) for what to test next.
+
 ## 5. Freeze and report what the build earned
 
 For each challenger, report which layers changed, on which split, and what stayed frozen. Report rank-first separately from correct accepts, wrong outputs and rejections. Give denominators by independent unit and show the same hard cases for every candidate. Use paired comparisons and, where practical, uncertainty at the machine or speaker level. Calibrate on development groups, freeze the operating point, and evaluate independent final groups once.
