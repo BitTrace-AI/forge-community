@@ -2,6 +2,8 @@
 
 BitTrace build report, December 2026. Built with native Windows Forge v1.0.1 CPU; evaluated on held-out people and replayed in the [Movesense Avocado PC simulator](https://www.movesense.com/docs/esw/sensor_simulator/). BitTrace used a coding agent to assist with the build and verification.
 
+**Looking for physical hardware tests?** We ran a separate [five-activity classifier on a physical Movesense Flash](movesense-multiclass.md#6-verify-the-actual-delivery-path) using live signals at the waist. The study below covers a binary walking detector replayed in the PC simulator using ankle recordings.
+
 ## Data and split
 
 [Mobi-G v1.0, Lanoie et al.](https://doi.org/10.5683/SP4/BL2YTA), CC BY 4.0, motion archive only. The recordings were captured with ankle-worn Movesense sensors. The task was walking versus other annotated activity, not fall detection or clinical diagnosis. Use three-axis accelerometer samples at 52 Hz and consecutive, non-overlapping windows of 104 samples (two seconds). Label walking by a majority of annotated samples; reset at gaps or unannotated rows and exclude incomplete tails. No clinical data were used.
@@ -41,7 +43,7 @@ Forge cut false walking windows but missed more walking windows. The simple rule
 
 - The frozen exported C model scored all 11,029 test windows; on 256 distinct packed test inputs, native Forge and generated C matched exactly.
 - The C export ran inside a Windows build of the Movesense Avocado simulator (SDK 2.3.1), fed by the accelerometer service. All eight captured windows matched standalone C. This checks simulator integration, not test-set accuracy on the simulator.
-- Median PC simulator compute after buffering was 10.25 µs for standing and 11.40 µs for walking in that replay. This includes preprocessing and inference, not the two-second input window or logging. No physical Movesense execution, target flash/SRAM, target latency, stack or power measurements were made.
+- Median PC simulator compute after buffering was 10.25 µs for standing and 11.40 µs for walking in that replay. This includes preprocessing and inference, not the two-second input window or logging. We did not run this ankle-based walking detector on a physical sensor or measure its on-device flash, SRAM, latency, stack use or power consumption.
 
 ## Repeat the method with a coding agent
 

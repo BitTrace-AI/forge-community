@@ -6,6 +6,8 @@
 
 **Forge builds small AI models for small chips.** It's best suited to tasks such as classifying sensor signals, recognizing events in audio or motion, and flagging unusual equipment behavior. Give it prepared measurements and a hardware budget. It trains a compact integer model locally, and you can export supported models as C for firmware.
 
+**Tested on physical Movesense Flash hardware.** We ran a five-activity Forge classifier directly on a waist-worn sensor. In two trials with one wearer, the sensor classified and recorded activity changes while the phone was disconnected. After the second trial, we reconnected over Bluetooth and retrieved the timeline and first event’s waveform on an iPhone with Wi-Fi and cellular data off. [See the hardware test results](benchmarks/movesense-multiclass.md#6-verify-the-actual-delivery-path).
+
 **Forge is not a coding assistant, chatbot, or app generator.** Your coding agent writes the software around the model. Forge learns a specific decision inside it, such as “Does this vibration window look abnormal?” If you don't have a defined input and a decision you can test, use the [pre-build fit check](AGENTS.md#pre-build-fit-check) before starting.
 
 **Why use a coding agent?** You know which mistakes matter. Your agent can turn that knowledge into experiments, compare signal windows, trace a missed event and measure what fits on your chip. You review the tradeoffs and decide what goes into the product.
@@ -18,7 +20,7 @@
 
 **For coding agents:** Start with the [Forge design philosophy](docs/DESIGN_PHILOSOPHY.md) and [agent instructions](AGENTS.md). Benchmark current practice before training, run the full native search for real-data builds, and qualify the whole pipeline on the intended hardware.
 
-**Working with several classes?** Follow the [multiclass sensor guide](docs/MULTICLASS_SENSOR_GUIDE.md), run a [three-class Windows exercise](examples/multiclass-sensor/README.md) or see [a five-activity classifier on Movesense Flash with offline retrieval](benchmarks/movesense-multiclass.md).
+**Working with several classes?** Follow the [multiclass sensor guide](docs/MULTICLASS_SENSOR_GUIDE.md), run a [three-class Windows exercise](examples/multiclass-sensor/README.md) or read the [Movesense Flash hardware report](benchmarks/movesense-multiclass.md). Our [earlier PC simulator study](benchmarks/mobig-walking-detection-movesense-simulator.md) evaluated a separate walking detector.
 
 ## From a model to firmware
 
