@@ -160,6 +160,8 @@ In a separate check, the sensor recognized Lying down both live and in a disconn
 
 The demonstration establishes offline operation on this hardware. Accuracy on new wearers, sensitivity to different mounts, worst-case decision latency and battery life in prolonged use remain open.
 
+**Related simulator study.** Our earlier [Mobi-G walking detector](mobig-walking-detection-movesense-simulator.md) used recorded ankle signals and the Movesense PC simulator. Its accuracy and simulator timings apply only to that detector.
+
 ## Applying this procedure to another sensor
 
 Start with the [multiclass sensor guide](../docs/MULTICLASS_SENSOR_GUIDE.md). Give the agent a target decision, examples of its closest rivals, a cost for false changes and a device budget. Have it return a paired error analysis, a comparison of [confirmation policies](../docs/PERCEPTION_LAYERS.md), measured target costs and a replay of what a user actually receives.
