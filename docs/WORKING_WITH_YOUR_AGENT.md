@@ -6,6 +6,10 @@ You bring the problem and what you know about the real world. Your agent helps t
 
 Start by telling it what you want to accomplish. What should the model recognize? Where will it run? What happens if it raises a false alarm—or misses something important? It’s fine to say “I don’t know yet.” Ask your agent to help you work through those questions.
 
+**When several answers are possible, give your agent a short story.** “The pump started, ran under load for a minute and stopped. I want one entry for each change. A pressure spike alone should never count as a restart.” Ask for a timeline beside the raw predictions. You can spot missing or repeated entries even if you have never designed a classifier.
+
+For a starting point, copy the [multiclass brief](MULTICLASS_SENSOR_GUIDE.md#a-brief-to-give-your-agent). Your agent can run comparisons on local data with Forge. Choose an agent and settings that meet your data policy, including what the agent may send to an external service.
+
 **The most important ingredient is your data.**
 
 Your model needs something useful to learn from. That could be a vibration pattern, a temperature change, a sound, or a relationship between several signals. Your agent can help discover those patterns, but reliable predictions still depend on the inputs containing useful information about the condition you want to detect. [Why the data matters](https://developers.google.com/machine-learning/problem-framing/problem)

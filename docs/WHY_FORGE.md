@@ -16,6 +16,10 @@ On an existing product, see what the current board can do before redesigning it.
 
 You can also check that the exported model makes the same decisions as the desktop model on the same inputs. That's what deterministic inference buys you: a concrete check you can run before taking the model into the field.
 
+## Why use a coding agent?
+
+An engineer who knows which errors matter can direct a build without choosing every model setting. Your agent can investigate a hard pair, measure the cost of another check, then show which mistakes it fixed and which it introduced. In the [Movesense demonstration](../benchmarks/movesense-multiclass.md), inspecting the scoring tables freed enough space for two extra checks. Try the [multiclass workflow](MULTICLASS_SENSOR_GUIDE.md) on your own measurements.
+
 ## Borrow an idea from a build
 
 - [Handwritten digits on an 8-bit Nano](examples/mnist-nano/README.md). The Nano matched the desktop decisions on all 128 images checked on the board. The report shows how we built the image pipeline and checked the export.

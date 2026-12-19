@@ -27,6 +27,12 @@ An evolved policy may itself be **fixed after selection**. Evolution during deve
 6. **Freeze and compare fairly.** Replay the *same* unseen sequences through direct, simple, and evolved policies without changing the Forge model. Report event-level counts and denominators, false warnings per normal episode or operating time, detection and clearance delay, unknown behavior, and cost on target hardware. Show paired disagreements and uncertainty, not just one accuracy percentage. If an evolved policy was not run, say so.
 7. **Deploy the simplest qualified choice.** Prefer the simple policy when it meets requirements without a meaningful, reproducible advantage from evolution. Verify the whole chain—including preprocessing, policy state, resets, and outputs—on the actual target. Host replay or simulated episodes are not field validation.
 
+## Confirming changes in a stream
+
+A transition can tell the device when to take another look. Confirm the destination from observed evidence and test a path that still works if the device starts in the middle of an activity. Compare the same policy with direction cues disabled, with cues enabled and with equal opportunities for extra observations. This isolates what the cue contributes. It does not measure what training a different model would do.
+
+When the display and log promise the same behavior, give them one stream of confirmed changes. Treat starting state, subsequent changes, expired state, valid empty results and failed reads separately. Score both required-event coverage and exact sequence agreement. Review the [worked stream trace](MULTICLASS_SENSOR_GUIDE.md#6-confirm-a-state-and-log-an-event) and [recorder comparison](../benchmarks/movesense-multiclass.md#5-trace-a-missed-sit-all-the-way-to-the-recorder).
+
 ## Keep a candidate for later
 
 A validated but unused evolved policy can be retained as a **versioned candidate**, not silently deployed. If field data exposes missed events, nuisance alarms, or changing conditions, first determine whether the limitation comes from sensors, feature preparation, the frozen model, or the perception policy. With authorized, appropriately labeled field sequences, re-evaluate and, if warranted, evolve or recalibrate the perception layer **offline**. Compare with the deployed policy on a new reserved assessment set, repeat hardware verification, and roll out only through an approved update process with rollback.
