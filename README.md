@@ -107,6 +107,8 @@ Standalone demos have their own downloads and build notes. They are not needed t
 - [Lunar Lander](https://github.com/billmathers-bittrace/bittrace-lunar-lander-demo): compare a handwritten pilot with a Forge pilot on Windows and an 8-bit board.
 - [Drone Tag](https://github.com/billmathers-bittrace/bittrace-drone-tag-demo): trace arcade route, camera, and movement decisions from Windows to an 8-bit board.
 
+- [Movesense activity demo](benchmarks/movesense-multiclass.md): physical-device report and a runnable public confirmation example.
+
 ## Documentation and community
 
 - **[Trace a model decision](docs/HYBRID_SIGNAL_BUILD_AND_TRACE.md):** Replay a miss or false alarm to see where the signal was lost and what to tune next. The guide uses a model that combines Forge with ordinary signal-processing code.
