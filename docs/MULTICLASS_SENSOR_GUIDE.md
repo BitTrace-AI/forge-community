@@ -7,6 +7,7 @@ Use this guide with [AGENTS.md](../AGENTS.md) and the [build decision graph](age
 | Start here | What you will learn |
 | --- | --- |
 | [Run the public Windows example](../examples/multiclass-sensor/README.md) | Fit three binary graphs on synthetic vibration measurements and combine their decisions. Check silence and conflicting evidence. |
+| [Replay an ordered stream with Quiet](../examples/quiet-persistence/README.md) | Compare immediate decisions, fixed confirmation and optional transition cues in a small Rust component. |
 | [Follow a model from recordings to a working sensor](../benchmarks/movesense-multiclass.md) | See how a custom Forge build used a shared classifier, selective checks and one confirmation rule for live and recorded motion. |
 | [Give your agent a brief](#a-brief-to-give-your-agent) | Define the job and decide which evidence your team needs before investing in a full search. |
 
@@ -162,6 +163,8 @@ The second graph gave equal distances. Its binary decision was already negative 
 ## 6. Confirm a state and log an event
 
 A transition can help even if it is never displayed. In a motor, a rise in current can prompt a fresh check for a loaded state. Require evidence of the destination. A motor that is already running at startup must also have a path to confirmation without a preceding ramp.
+
+The [Quiet component](../examples/quiet-persistence/README.md) implements the following pattern in application code. The [nine-tick regression test](../examples/quiet-persistence/tests/policy.rs) checks the table below. It uses two votes per class, expires after three consecutive abstentions and also limits stale decisions to four observations without support. These are example settings. Estimate them again for your own decision cadence and event costs.
 
 A simple reference policy for a stream of mutually exclusive results follows. Choose its parameters from development evidence. This is an example of caller logic, independent of any Forge command.
 

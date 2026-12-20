@@ -1,0 +1,15 @@
+[package]
+name = "forge-quiet"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+publish = false
+description = "Deterministic activity confirmation for ordered, mutually exclusive classifier outputs"
+
+[features]
+default = []
+c47 = []
+
+[[example]]
+name = "motion"
+required-features = ["c47"]

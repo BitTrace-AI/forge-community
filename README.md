@@ -20,7 +20,7 @@
 
 **For coding agents:** Start with the [Forge design philosophy](docs/DESIGN_PHILOSOPHY.md) and [agent instructions](AGENTS.md). Benchmark current practice before training, run the full native search for real-data builds, and qualify the whole pipeline on the intended hardware.
 
-**Working with several classes?** Follow the [multiclass sensor guide](docs/MULTICLASS_SENSOR_GUIDE.md), run a [three-class Windows exercise](examples/multiclass-sensor/README.md) or read the [Movesense Flash hardware report](benchmarks/movesense-multiclass.md). Our [earlier PC simulator study](benchmarks/mobig-walking-detection-movesense-simulator.md) evaluated a separate walking detector.
+**Working with several classes?** Follow the [multiclass sensor guide](docs/MULTICLASS_SENSOR_GUIDE.md), run a [three-class Windows exercise](examples/multiclass-sensor/README.md) or read the [Movesense Flash hardware report](benchmarks/movesense-multiclass.md). For a stream of predictions, [run Quiet persistence](examples/quiet-persistence/README.md) to turn repeated labels into a timeline of changes. Our [earlier PC simulator study](benchmarks/mobig-walking-detection-movesense-simulator.md) evaluated a separate walking detector.
 
 ## From a model to firmware
 

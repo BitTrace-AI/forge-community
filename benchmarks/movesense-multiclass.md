@@ -164,6 +164,8 @@ The demonstration establishes offline operation on this hardware. Accuracy on ne
 
 ## Applying this procedure to another sensor
 
+**Reusable code.** The [Quiet component](../examples/quiet-persistence/README.md) includes a Rust port of the C47 confirmation step and a separate configurable policy for other models. A host comparison against the original C step matched all 16 state bytes, the displayed label and the next recheck offset after each of 807,487 synthetic calls. The sensor trials above used the original firmware. The comparison covers the decision step only. It does not measure recognition accuracy or include the trained model.
+
 Start with the [multiclass sensor guide](../docs/MULTICLASS_SENSOR_GUIDE.md). Give the agent a target decision, examples of its closest rivals, a cost for false changes and a device budget. Have it return a paired error analysis, a comparison of [confirmation policies](../docs/PERCEPTION_LAYERS.md), measured target costs and a replay of what a user actually receives.
 
 This is a procedural example. An exact rebuild would require the original training and export tools, split definitions, frozen model and private field inputs. For a new build, check the [supported release and its schema](../docs/GETTING_STARTED.md) and record any custom steps separately in a [Model Build Report](../docs/MODEL_BUILD_REPORTS.md).

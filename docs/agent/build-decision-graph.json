@@ -87,7 +87,8 @@
       "question": "Is there a supported training and export route for the intended scope and a way to test the combined decision?",
       "before": [
         "Define the classes, rivals, tie and unknown behavior, class-specific costs and whether the user needs state changes or individual clips.",
-        "For streams, test startup, missing cues, stale observations, short events and saved output. Identify custom arbitration and confirmation logic. Check the cost of all graphs and buffers."
+        "For streams, test startup, missing cues, stale observations, short events and saved output. Identify custom arbitration and confirmation logic. Check the cost of all graphs and buffers.",
+        "For mutually exclusive streams, see examples/quiet-persistence/README.md. Compare immediate, fixed and cue-assisted policies on identical ordered outputs, using a single stream of confirmations for display and logging."
       ],
       "transitions": {
         "supported_and_testable": "search_readiness",
@@ -132,6 +133,7 @@
     },
     "replay_only": {
       "type": "terminal",
+      "reference": "docs/PERCEPTION_LAYERS.md#confirming-changes-in-a-stream",
       "action": "Use frozen inference and the recorded release; do not refit. Report replay parity separately from field performance and target fit."
     },
     "smoke_only": {
