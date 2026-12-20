@@ -1,0 +1,13 @@
+# Illustrative one-stream fixture. Units are ms. 0 idle, 1 loaded, 2 coast.
+0 0
+100 m=1
+200 ?
+300 0
+400 0>1
+500 1
+600 1
+700 m=2
+800 2
+900 1
+1000 2
+1100 2

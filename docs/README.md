@@ -7,6 +7,7 @@ Forge is designed for AI agents. Humans can copy the [synthetic-test prompt](GET
 | Your next step | Guide |
 | --- | --- |
 | Build a classifier with several states or events | [Multiclass sensor guide](MULTICLASS_SENSOR_GUIDE.md) |
+| Turn a stream of predictions into confirmed changes | [Quiet persistence in Rust](../examples/quiet-persistence/README.md) |
 | Practice composing three binary decisions | [Windows vibration exercise](../examples/multiclass-sensor/README.md) |
 | Find something to try with Forge | [What can I build with BitTrace Forge?](WHY_FORGE.md) |
 | Try Forge without a personal dataset | [Synthetic smoke test](GETTING_STARTED.md#run-the-synthetic-smoke-test) |

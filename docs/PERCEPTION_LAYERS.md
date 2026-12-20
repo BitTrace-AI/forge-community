@@ -29,6 +29,8 @@ An evolved policy may itself be **fixed after selection**. Evolution during deve
 
 ## Confirming changes in a stream
 
+[Quiet persistence](../examples/quiet-persistence/README.md) is a reusable fixed policy for mutually exclusive classes. Its offline replay example reads timestamped decisions and shows the pending label, vote count, threshold and confirmed event for each observation. Use it as a baseline when testing more complex policies.
+
 A transition can tell the device when to take another look. Confirm the destination from observed evidence and test a path that still works if the device starts in the middle of an activity. Compare the same policy with direction cues disabled, with cues enabled and with equal opportunities for extra observations. This isolates what the cue contributes. It does not measure what training a different model would do.
 
 When the display and log promise the same behavior, give them one stream of confirmed changes. Treat starting state, subsequent changes, expired state, valid empty results and failed reads separately. Score both required-event coverage and exact sequence agreement. Review the [worked stream trace](MULTICLASS_SENSOR_GUIDE.md#6-confirm-a-state-and-log-an-event) and [recorder comparison](../benchmarks/movesense-multiclass.md#5-trace-a-missed-sit-all-the-way-to-the-recorder).

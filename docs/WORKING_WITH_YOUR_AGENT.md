@@ -8,6 +8,8 @@ Start by telling it what you want to accomplish. What should the model recognize
 
 **When several answers are possible, give your agent a short story.** “The pump started, ran under load for a minute and stopped. I want one entry for each change. A pressure spike alone should never count as a restart.” Ask for a timeline beside the raw predictions. You can spot missing or repeated entries even if you have never designed a classifier.
 
+If your model already produces a stream of predictions, ask your agent to [replay the same stream with Quiet](../examples/quiet-persistence/README.md#replay-your-own-outputs). Compare how often the display switches incorrectly, how long a real change takes to appear and which short events disappear. This comparison uses existing model outputs.
+
 For a starting point, copy the [multiclass brief](MULTICLASS_SENSOR_GUIDE.md#a-brief-to-give-your-agent). Your agent can run comparisons on local data with Forge. Choose an agent and settings that meet your data policy, including what the agent may send to an external service.
 
 **The most important ingredient is your data.**

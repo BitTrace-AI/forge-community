@@ -41,6 +41,8 @@ Use these gates for labeled, partially labeled, and unlabeled builds. Follow [St
 
 For three or more classes, simultaneous labels or a stream of changing states, use the [multiclass sensor guide](docs/MULTICLASS_SENSOR_GUIDE.md). Separate the training labels, the states the user needs and the events the application should save. Check whether simultaneous labels are valid. Define tie, unknown, gap and startup behavior. Verify that the pinned release supports the intended training and export routes. Identify any custom caller logic explicitly.
 
+For ordered, mutually exclusive outputs, try [Quiet persistence](examples/quiet-persistence/README.md) before writing another confirmation layer. Replay immediate, fixed and cue-assisted decisions on the same frozen stream. Use the configurable rules for new tasks. The C47 profile assumes specific movement classes, score units and timing. Never concatenate independent test windows into a stream. Keep one instance per source and session and feed the display and recorder from the same update.
+
 Compare the shared decision with targeted checks only where the measured confusions justify them. Preserve a fallback for missing context. Test transition evidence with and without the cue on the same histories. Report time in the wrong state, time undecided, false changes, delay and short events lost. Compare the confirmed stream with the retrieved log. Counting required events and matching the exact sequence answer different questions.
 
 ### If you can't beat 'em, join 'em
