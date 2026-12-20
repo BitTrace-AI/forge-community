@@ -25,6 +25,8 @@ Before downloading Forge for a proposed project, preparing training data, or run
 2. **Name the target and the constraint.** Identify where inference runs and what must fit, such as flash, RAM, or time. Check the selected release's capabilities before promising a workflow or export. Prefer a simple rule or DSP if it already meets the job.
 3. **Stop or narrow if it doesn't fit.** Requests to write software, generate text, or make an open-ended agent aren't Forge model builds. Say so before running anything. If a larger app contains a small, testable decision, use the coding agent for the app and evaluate Forge only for that component. If the decision or measurements are unclear, ask for the missing evidence; don't guess or promise a deployable model. Unlabeled recordings aren't automatically out of scope: route a defined signal task to BitLearn and keep unverified results provisional.
 
+**Windows without a Python stack:** If a simple rule falls short and the training workstation cannot add Python, try the [Windows CPU starter](examples/windows-cpu-starter/README.md). The starter trains locally and exports C without Python, WSL, or a GPU. It checks setup on synthetic data only; qualify a model separately on your own data and target chip.
+
 ## Build decision path (all real-data projects)
 
 Agents can use the [machine-readable build decision graph](docs/agent/build-decision-graph.json) for routing. Keep using the prose below for judgment, and the pinned executable's schema for commands.
