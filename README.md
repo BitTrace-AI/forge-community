@@ -107,7 +107,7 @@ Standalone demos have their own downloads and build notes. They are not needed t
 - [Lunar Lander](https://github.com/billmathers-bittrace/bittrace-lunar-lander-demo): compare a handwritten pilot with a Forge pilot on Windows and an 8-bit board.
 - [Drone Tag](https://github.com/billmathers-bittrace/bittrace-drone-tag-demo): trace arcade route, camera, and movement decisions from Windows to an 8-bit board.
 
-- [Movesense activity demo](benchmarks/movesense-multiclass.md): physical-device report and a runnable public confirmation example.
+- [Movesense activity demo](https://github.com/billmathers-bittrace/bittrace-movesense-demo): final physical bench result and a runnable confirmation example. [Engineering report](benchmarks/movesense-multiclass.md).
 
 ## Documentation and community
 
