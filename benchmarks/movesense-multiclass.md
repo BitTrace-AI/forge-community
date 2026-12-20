@@ -8,6 +8,8 @@ The compiled classifier and its confirmation logic occupied **40,912 bytes** wit
 
 Use the [multiclass sensor guide](../docs/MULTICLASS_SENSOR_GUIDE.md) to plan a build on your own signals. This report explains what we tried, how we decided what to keep and which results still need independent validation.
 
+[Open the standalone Movesense demo](https://github.com/billmathers-bittrace/bittrace-movesense-demo) for the final bench check and runnable replay.
+
 ## Run it, change it, reuse the method
 
 1. **Run the public part.** Start with the [Rust confirmation replay](../examples/quiet-persistence/README.md). It runs on a computer without the sensor, iPhone, trained model, or original recordings. The [physical test below](#6-verify-the-actual-delivery-path) describes the separate Flash-to-iPhone demonstration; the replay is not the full device build.
