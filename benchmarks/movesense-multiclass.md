@@ -8,6 +8,12 @@ The compiled classifier and its confirmation logic occupied **40,912 bytes** wit
 
 Use the [multiclass sensor guide](../docs/MULTICLASS_SENSOR_GUIDE.md) to plan a build on your own signals. This report explains what we tried, how we decided what to keep and which results still need independent validation.
 
+## Run it, change it, reuse the method
+
+1. **Run the public part.** Start with the [Rust confirmation replay](../examples/quiet-persistence/README.md). It runs on a computer without the sensor, iPhone, trained model, or original recordings. The [physical test below](#6-verify-the-actual-delivery-path) describes the separate Flash-to-iPhone demonstration; the replay is not the full device build.
+2. **Change one thing.** Adjust a confirmation threshold and replay the same chronological observations. Record any wrong label changes and the delay before a real change shows up. Keep the classifier output fixed so you can tell what the confirmation change did.
+3. **Try Forge on your own task.** Follow the [multiclass sensor guide](../docs/MULTICLASS_SENSOR_GUIDE.md) on signals you have permission to use. Compare against your existing rule and test the actual delivery path separately. This pattern fits jobs where a device can select a short clip for later review; the trained Movesense model is not a general-purpose activity or equipment model.
+
 ## 1. Define what the user needs to recover
 
 The wearer needs one entry for a walk, even if dozens of overlapping windows identify walking. A brief stand at a chair can matter. A change of posture can help establish what happened without needing a separate entry for the transition itself.
