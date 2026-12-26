@@ -16,6 +16,8 @@ Use a Windows x64 machine, PowerShell and a writable local NTFS folder. Download
 
 **Want to play rather than reproduce the original exercise?** The [current December 26 embedded-PC Windows build](https://github.com/BitTrace-AI/forge-community/releases/download/lunar-lander/BitTrace-Lunar-Lander-Windows-x64.zip) has SHA-256 `2781f78786462081886b36e81d9af338bcfc66e8ee491dc33969df0e8acb2c8e`. Its default PC pilot links the same frozen model exports into the executable; the guide below retains the original verified archive for reproducibility.
 
+**Windows security:** The unsigned executable may be blocked by Smart App Control. For error 4551, an unverified-publisher warning, or a Bad Image dialog, see the [Windows 11 troubleshooting and owner options](https://github.com/billmathers-bittrace/bittrace-lunar-lander-demo#windows-11-smart-app-control-blocks-the-game) before continuing. Do not disable protection as a prerequisite to using Forge.
+
 First fly the two released pilots on the same four validation layouts. The shipped Forge package reads its frozen evaluators from the extracted game folder.
 
 ```powershell
