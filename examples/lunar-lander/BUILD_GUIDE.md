@@ -14,7 +14,7 @@ Use a Windows x64 machine, PowerShell and a writable local NTFS folder. Download
 | [Forge-cpu-Windows-x86_64-v1.0.1-windows.zip](https://github.com/BitTrace-AI/forge-community/releases/download/v1.0.1-windows/Forge-cpu-Windows-x86_64-v1.0.1-windows.zip) | `bc1b31dd757f22aef1fc8dc5325373c0bfa5906b8faf9f155eea41b2d48e03bd` |
 | [Pinned public starter workflow](https://github.com/BitTrace-AI/forge-community/blob/a214554af899b3a53aa9777866ade26199712725/examples/windows-cpu-starter/sample/workflow.json) | `32481142bdaf61665d8376e282338c35919e876638b0f1a660712efeac4ccc2d` for the downloaded CRLF file. The script also accepts an LF checkout. |
 
-**Want to play rather than reproduce the original exercise?** The [current December 26 Windows rebuild](https://github.com/BitTrace-AI/forge-community/releases/download/lunar-lander/BitTrace-Lunar-Lander-Windows-x64.zip) has SHA-256 `0c194ae1dd28212c0846263bf4d8d46c6fd830ec99be4b69e5d2c98b422e3e34`. Its model files are unchanged; the guide below retains the original verified archive for reproducibility.
+**Want to play rather than reproduce the original exercise?** The [current December 26 embedded-PC Windows build](https://github.com/BitTrace-AI/forge-community/releases/download/lunar-lander/BitTrace-Lunar-Lander-Windows-x64.zip) has SHA-256 `2781f78786462081886b36e81d9af338bcfc66e8ee491dc33969df0e8acb2c8e`. Its default PC pilot links the same frozen model exports into the executable; the guide below retains the original verified archive for reproducibility.
 
 First fly the two released pilots on the same four validation layouts. The shipped Forge package reads its frozen evaluators from the extracted game folder.
 
